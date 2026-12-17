@@ -1,0 +1,40 @@
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# ESP-IDF
+build/
+managed_components/
+sdkconfig.old
+
+# KiCad
+*-backups/
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.lck
+fp-info-cache
+
+# CAD
+*.FCStd1
+*.FCBak
+*.bak
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
