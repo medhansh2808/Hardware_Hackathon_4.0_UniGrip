@@ -1,0 +1,20 @@
+{"t": "hello", "dev": "trisense", "fw": "0.2.0", "proto": 1, "idf": "sim", "st": "DISARMED", "touch_gpio": 13, "grasp_gpio": 9, "wrist_gpio": 10, "line_max": 160, "nc14": 0, "cfg_ok": 0}
+{"t": "ack", "c": "CAL_START", "seq": 2, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_REST", "seq": 3, "ok": 1, "st": "CALIBRATING"}
+{"t": "cal", "ph": "rest", "ok": 1, "err": "OK", "n": 200, "base": 50000, "dev": 4, "sig10": 15, "drift": 0}
+{"t": "ack", "c": "CAL_PRESS", "seq": 4, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS_END", "seq": 5, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS", "seq": 6, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS_END", "seq": 7, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS", "seq": 8, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS_END", "seq": 9, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_ACCEPT", "seq": 10, "ok": 1, "st": "CALIBRATING"}
+{"t": "cal", "ph": "accept", "ok": 1, "sign": 1, "span": 399, "minp": 399, "thr": 199, "rel": 99, "vlo": 48400, "vhi": 51600, "base": 50000}
+{"t": "ack", "c": "ARM", "seq": 11, "ok": 1, "st": "READY"}
+{"t": "ev", "e": "LIMIT", "us": 2133577431, "g": 307, "comp": 199, "thr": 199, "lat_us": 18}
+{"t": "tel", "us": 2134357444, "st": "TACTILE_LIMIT", "raw": 50404, "flt": 50400, "base": 50000, "d": 400, "ci": 1002, "thr": 199, "rq_g": 800, "cm_g": 307, "rq_w": 500, "cm_w": 500, "arm": 1, "act": 0, "lim": 1, "flt_r": "NONE", "stop": "COMMS", "seq": 46, "age": 369, "prot": 1, "sok": 1, "cal": 1, "endstop": 0}
+{"t": "ack", "c": "RELEASE", "seq": 57, "ok": 1, "st": "TACTILE_LIMIT"}
+{"t": "tel", "us": 2135197494, "st": "READY", "raw": 49999, "flt": 49999, "base": 50000, "d": -1, "ci": -2, "thr": 199, "rq_g": 0, "cm_g": 0, "rq_w": 500, "cm_w": 500, "arm": 1, "act": 0, "lim": 0, "flt_r": "NONE", "stop": "RELEASED", "seq": 46, "age": 1209, "prot": 1, "sok": 1, "cal": 1, "endstop": 0}
+{"t": "ack", "c": "DISARM", "seq": 58, "ok": 1, "st": "DISARMED"}
+{"t": "tel", "us": 2135257413, "st": "DISARMED", "raw": 50003, "flt": 49999, "base": 50000, "d": -1, "ci": -2, "thr": 199, "rq_g": 0, "cm_g": 0, "rq_w": 500, "cm_w": 500, "arm": 0, "act": 0, "lim": 0, "flt_r": "NONE", "stop": "USER", "seq": 46, "age": 1269, "prot": 0, "sok": 1, "cal": 1, "endstop": 0}
+PASS simulation only

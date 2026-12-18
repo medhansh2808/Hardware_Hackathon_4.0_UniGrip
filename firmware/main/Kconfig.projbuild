@@ -1,0 +1,19 @@
+menu "TriSense"
+    choice TRI_IO_BACKEND
+        prompt "Host protocol transport"
+        default TRI_IO_USB_SERIAL_JTAG
+        help
+            Which port carries the JSONL protocol. Verify against the actual Glyph S3
+            board: native USB (GPIO19/20) vs. a USB-UART bridge on UART0.
+        config TRI_IO_USB_SERIAL_JTAG
+            bool "USB Serial/JTAG (native USB, GPIO19/20)"
+        config TRI_IO_UART0
+            bool "UART0 115200 8N1 (GPIO43/44, external USB-UART bridge)"
+    endchoice
+    config UG_NC_LIMIT
+        bool "Use normally closed grasp limit on J13.6 GPIO14"
+        default n
+        help
+            Wire a verified dry NC contact to ground. High or broken wire
+            latches ENDSTOP. RELEASE remains possible. Off for unwired boards.
+endmenu

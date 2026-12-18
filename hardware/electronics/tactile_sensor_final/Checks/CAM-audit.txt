@@ -1,0 +1,14 @@
+KiCad CLI 10.0.8  |  coordinates below in mm from original lower left, through top
+Fixed PASS | outline closed [(0.0, 0.0), (22.0, 0.0), (22.0, 31.0), (0.0, 31.0)]
+NPTH [(8.46, 2.5, 1.0), (11.0, 6.0, 1.0), (11.0, 2.5, 1.0), (13.54, 2.5, 1.0), (3.5, 3.5, 2.2), (18.5, 3.5, 2.2)]
+Copper flashes, roundrect dimensions, track coordinates and drill pattern checked. Empty F.Cu probe. No vias.
+
+Moving PASS | outline closed [(24.0, 8.0), (36.0, 8.0), (36.0, 28.0), (24.0, 28.0)]
+NPTH [(30.0, 26.0, 1.0)]
+Copper flashes, roundrect dimensions, track coordinates and drill pattern checked. Empty F.Cu probe. No vias.
+
+TriSense_Fingertip PASS | outline closed [(0.0, 0.0), (22.0, 0.0), (22.0, 15.0), (24.0, 15.0), (24.0, 8.0), (36.0, 8.0), (36.0, 28.0), (24.0, 28.0), (24.0, 15.8), (22.0, 15.8), (22.0, 31.0), (0.0, 31.0)]
+NPTH [(8.46, 2.5, 1.0), (11.0, 6.0, 1.0), (11.0, 2.5, 1.0), (13.54, 2.5, 1.0), (30.0, 26.0, 1.0), (3.5, 3.5, 2.2), (18.5, 3.5, 2.2)]
+Copper flashes, roundrect dimensions, track coordinates and drill pattern checked. Empty F.Cu probe. No vias.
+
+All pads use B.Cu only. Same-footprint wire land / NPTH rule permits intentional concentric drilling. No DRC exclusions added. Confirm CAM retains the lands. No process approval or bench validation.

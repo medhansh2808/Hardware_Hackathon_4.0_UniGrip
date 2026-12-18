@@ -1,0 +1,32 @@
+Team 35  /  UniGrip UG6  /  Single batch  /  Black PLA
+Use these five STL files only. Units mm, 100% scale, orientation as exported.
+7 physical pieces. The quantity in each filename is the TOTAL quantity.
+
+01  Passive finger     x3   solid 100% rectilinear, flat, bores vertical, NO supports
+02  Tactile carrier    x1   25% gyroid, supports from bed only, 45 degrees
+03  Pad A              x1   25% gyroid, ribs UP, no supports
+04  Pad B              x1   25% gyroid, ribs UP, no supports
+05  Pad C              x1   25% gyroid, ribs UP, no supports
+
+Keep pads 03, 04, 05 in separately labelled bags. They look nearly identical.
+The PCB seats differ in depth by ONE layer. Do not mark or sand their faces.
+No mirroring, auto-orient, scaling, auto-thickening, mesh merging or hole resizing.
+Use separate plate jobs for different settings if per-object settings unavailable.
+
+0.4 mm nozzle, 0.20 mm layers including first, 3 perimeters, 4 top / 3 bottom.
+Classic perimeter generator, detect thin walls OFF. Reference widths 0.42 mm
+perimeters and solid fill, 0.45 infill, 0.42 first layer. Reference PLA 205 C /
+bed 60 C. Use calibrated flow and first-layer compensation. No raft or brim.
+No supports on 01 or pads. Keep supports out of carrier holes and channels.
+
+CHECK BEFORE RUNNING
+1. Finger approx 29.53 x 68.38 x 15.70 mm. Confirm continuous solid paths from
+   hub into strip at all heights. The upper curved cell has two open windows.
+2. Through bore and blind fork bore open where designed, both nominal 4 mm.
+   Preserve the blind floor, fork slot bridge and latch. No fused openings.
+3. Carrier rails, stop ledges, nut traps, cable channel and spring wells accessible.
+   Confirm support can be removed. Keep both small pad seat ledges and ribs.
+4. Quote including supports <=42 g, INR 504 at 12/g. Estimate 36.89 g.
+   If over 42 g, drop ONLY the third spare 01 and requote. Keep two.
+If any geometry check fails or still over budget, pause and contact Team 35.
+Return slicer preview and weight to Team 35 before machine start.

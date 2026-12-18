@@ -1,0 +1,273 @@
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32s3
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/sdkconfig.nc
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/common/Kconfig.in:180: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/nimble/Kconfig.in:1124: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/controller/esp32c3/Kconfig.in:649: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/esp_hw_support/./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/esp_mm/Kconfig:20: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/esp_system/./port/soc/esp32s3/Kconfig.memory:21: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/openthread/Kconfig:106: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/sdkconfig.rename.esp32s3:4: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_EN: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_EN, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_EN - last mapping is used
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/sdkconfig.rename.esp32s3:5: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_DIS: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_DIS, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_DIS - last mapping is used
+Loading defaults file /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/sdkconfig.defaults...
+Loading defaults file /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/sdkconfig.endstop...
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished successfully
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- App "trisense_fw" version: 0.2.0
+-- Setting up mbedtls configuration
+-- Linkage type is PUBLIC
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_hal_wdt/esp32s3/rom.wdt.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_system/ld/esp32s3/memory.ld.in
+--   -> Preprocessing .in script: /tmp/idft/esp-idf-v6.1.1/components/esp_system/ld/esp32s3/memory.ld.in
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_system/ld/esp32s3/sections.ld.in
+--   -> Preprocessing .in script: /tmp/idft/esp-idf-v6.1.1/components/esp_system/ld/esp32s3/sections.ld.in
+--   -> Applying ldgen processing: /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_master.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_50.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_smp.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_dtm.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_test.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_scan.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Adding linker script /tmp/idft/esp-idf-v6.1.1/components/esp_hal_regi2c/esp32s3/rom.regi2c.ld
+CMake Warning at /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/tmp/idft/esp-idf-v6.1.1/components/esp_wifi/wifi_apps/roaming_app/include'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /tmp/idft/esp-idf-v6.1.1/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/tmp/idft/esp-idf-v6.1.1/components/esp_wifi/wifi_apps/roaming_app/src'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /tmp/idft/esp-idf-v6.1.1/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/tmp/idft/esp-idf-v6.1.1/components/esp_wifi/wifi_apps/include/apps_private'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /tmp/idft/esp-idf-v6.1.1/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/tmp/idft/esp-idf-v6.1.1/components/wpa_supplicant/src' belongs to
+  component wpa_supplicant but is being used by component esp_wifi.  It is
+  recommended to define the component dependency for esp_wifi on the
+  component wpa_supplicant, i.e.  'idf_component_register(...  PRIV_REQUIRES
+  wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and specify the
+  included directory as idf_component_register(...  PRIV_INCLUDE_DIRS <dir
+  relative to component>) in the CMakeLists.txt of component wpa_supplicant.
+Call Stack (most recent call first):
+  /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /tmp/idft/esp-idf-v6.1.1/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/tmp/idft/esp-idf-v6.1.1/components/wpa_supplicant/esp_supplicant/src'
+  belongs to component wpa_supplicant but is being used by component
+  esp_wifi.  It is recommended to define the component dependency for
+  esp_wifi on the component wpa_supplicant, i.e.  'idf_component_register(...
+  PRIV_REQUIRES wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component wpa_supplicant.
+Call Stack (most recent call first):
+  /tmp/idft/esp-idf-v6.1.1/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /tmp/idft/esp-idf-v6.1.1/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+-- Component idf::esp_trace will be linked with -Wl,--whole-archive
+-- Components: app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp_adc esp_app_format esp_asrc_adapter esp_blockdev esp_blockdev_util esp_bootloader_format esp_coex esp_common esp_driver_ana_cmpr esp_driver_bitscrambler esp_driver_cam esp_driver_cordic esp_driver_dac esp_driver_dma esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_i3c esp_driver_isp esp_driver_jpeg esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_ppa esp_driver_rmt esp_driver_sd_intf esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_touch_sens esp_driver_tsens esp_driver_twai esp_driver_uart esp_driver_usb_serial_jtag esp_eth esp_event esp_gdbstub esp_hal_ana_cmpr esp_hal_ana_conv esp_hal_asrc esp_hal_cam esp_hal_clock esp_hal_cordic esp_hal_dma esp_hal_emac esp_hal_gpio esp_hal_gpspi esp_hal_i2c esp_hal_i2s esp_hal_i3c esp_hal_ieee802154 esp_hal_jpeg esp_hal_lcd esp_hal_ledc esp_hal_mcpwm esp_hal_mspi esp_hal_parlio esp_hal_pcnt esp_hal_pmu esp_hal_ppa esp_hal_regi2c esp_hal_rmt esp_hal_rtc_timer esp_hal_sd esp_hal_security esp_hal_systimer esp_hal_timg esp_hal_touch_sens esp_hal_twai esp_hal_uart esp_hal_usb esp_hal_wdt esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_libc esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_security esp_stdio esp_system esp_timer esp_trace esp_usb_cdc_rom_console esp_wifi espcoredump esptool_py fatfs freertos hal heap http_parser ieee802154 log lwip main mbedtls nvs_flash nvs_sec_provider openthread partition_table perfmon protobuf-c protocomm pthread rt sdmmc soc spi_flash spiffs tcp_transport tricore ulp unity vfs wear_levelling wpa_supplicant xtensa
+-- Component paths: /tmp/idft/esp-idf-v6.1.1/components/app_trace /tmp/idft/esp-idf-v6.1.1/components/app_update /tmp/idft/esp-idf-v6.1.1/components/bootloader /tmp/idft/esp-idf-v6.1.1/components/bootloader_support /tmp/idft/esp-idf-v6.1.1/components/bt /tmp/idft/esp-idf-v6.1.1/components/cmock /tmp/idft/esp-idf-v6.1.1/components/console /tmp/idft/esp-idf-v6.1.1/components/cxx /tmp/idft/esp-idf-v6.1.1/components/driver /tmp/idft/esp-idf-v6.1.1/components/efuse /tmp/idft/esp-idf-v6.1.1/components/esp-tls /tmp/idft/esp-idf-v6.1.1/components/esp_adc /tmp/idft/esp-idf-v6.1.1/components/esp_app_format /tmp/idft/esp-idf-v6.1.1/components/esp_asrc_adapter /tmp/idft/esp-idf-v6.1.1/components/esp_blockdev /tmp/idft/esp-idf-v6.1.1/components/esp_blockdev_util /tmp/idft/esp-idf-v6.1.1/components/esp_bootloader_format /tmp/idft/esp-idf-v6.1.1/components/esp_coex /tmp/idft/esp-idf-v6.1.1/components/esp_common /tmp/idft/esp-idf-v6.1.1/components/esp_driver_ana_cmpr /tmp/idft/esp-idf-v6.1.1/components/esp_driver_bitscrambler /tmp/idft/esp-idf-v6.1.1/components/esp_driver_cam /tmp/idft/esp-idf-v6.1.1/components/esp_driver_cordic /tmp/idft/esp-idf-v6.1.1/components/esp_driver_dac /tmp/idft/esp-idf-v6.1.1/components/esp_driver_dma /tmp/idft/esp-idf-v6.1.1/components/esp_driver_gpio /tmp/idft/esp-idf-v6.1.1/components/esp_driver_gptimer /tmp/idft/esp-idf-v6.1.1/components/esp_driver_i2c /tmp/idft/esp-idf-v6.1.1/components/esp_driver_i2s /tmp/idft/esp-idf-v6.1.1/components/esp_driver_i3c /tmp/idft/esp-idf-v6.1.1/components/esp_driver_isp /tmp/idft/esp-idf-v6.1.1/components/esp_driver_jpeg /tmp/idft/esp-idf-v6.1.1/components/esp_driver_ledc /tmp/idft/esp-idf-v6.1.1/components/esp_driver_mcpwm /tmp/idft/esp-idf-v6.1.1/components/esp_driver_parlio /tmp/idft/esp-idf-v6.1.1/components/esp_driver_pcnt /tmp/idft/esp-idf-v6.1.1/components/esp_driver_ppa /tmp/idft/esp-idf-v6.1.1/components/esp_driver_rmt /tmp/idft/esp-idf-v6.1.1/components/esp_driver_sd_intf /tmp/idft/esp-idf-v6.1.1/components/esp_driver_sdio /tmp/idft/esp-idf-v6.1.1/components/esp_driver_sdm /tmp/idft/esp-idf-v6.1.1/components/esp_driver_sdmmc /tmp/idft/esp-idf-v6.1.1/components/esp_driver_sdspi /tmp/idft/esp-idf-v6.1.1/components/esp_driver_spi /tmp/idft/esp-idf-v6.1.1/components/esp_driver_touch_sens /tmp/idft/esp-idf-v6.1.1/components/esp_driver_tsens /tmp/idft/esp-idf-v6.1.1/components/esp_driver_twai /tmp/idft/esp-idf-v6.1.1/components/esp_driver_uart /tmp/idft/esp-idf-v6.1.1/components/esp_driver_usb_serial_jtag /tmp/idft/esp-idf-v6.1.1/components/esp_eth /tmp/idft/esp-idf-v6.1.1/components/esp_event /tmp/idft/esp-idf-v6.1.1/components/esp_gdbstub /tmp/idft/esp-idf-v6.1.1/components/esp_hal_ana_cmpr /tmp/idft/esp-idf-v6.1.1/components/esp_hal_ana_conv /tmp/idft/esp-idf-v6.1.1/components/esp_hal_asrc /tmp/idft/esp-idf-v6.1.1/components/esp_hal_cam /tmp/idft/esp-idf-v6.1.1/components/esp_hal_clock /tmp/idft/esp-idf-v6.1.1/components/esp_hal_cordic /tmp/idft/esp-idf-v6.1.1/components/esp_hal_dma /tmp/idft/esp-idf-v6.1.1/components/esp_hal_emac /tmp/idft/esp-idf-v6.1.1/components/esp_hal_gpio /tmp/idft/esp-idf-v6.1.1/components/esp_hal_gpspi /tmp/idft/esp-idf-v6.1.1/components/esp_hal_i2c /tmp/idft/esp-idf-v6.1.1/components/esp_hal_i2s /tmp/idft/esp-idf-v6.1.1/components/esp_hal_i3c /tmp/idft/esp-idf-v6.1.1/components/esp_hal_ieee802154 /tmp/idft/esp-idf-v6.1.1/components/esp_hal_jpeg /tmp/idft/esp-idf-v6.1.1/components/esp_hal_lcd /tmp/idft/esp-idf-v6.1.1/components/esp_hal_ledc /tmp/idft/esp-idf-v6.1.1/components/esp_hal_mcpwm /tmp/idft/esp-idf-v6.1.1/components/esp_hal_mspi /tmp/idft/esp-idf-v6.1.1/components/esp_hal_parlio /tmp/idft/esp-idf-v6.1.1/components/esp_hal_pcnt /tmp/idft/esp-idf-v6.1.1/components/esp_hal_pmu /tmp/idft/esp-idf-v6.1.1/components/esp_hal_ppa /tmp/idft/esp-idf-v6.1.1/components/esp_hal_regi2c /tmp/idft/esp-idf-v6.1.1/components/esp_hal_rmt /tmp/idft/esp-idf-v6.1.1/components/esp_hal_rtc_timer /tmp/idft/esp-idf-v6.1.1/components/esp_hal_sd /tmp/idft/esp-idf-v6.1.1/components/esp_hal_security /tmp/idft/esp-idf-v6.1.1/components/esp_hal_systimer /tmp/idft/esp-idf-v6.1.1/components/esp_hal_timg /tmp/idft/esp-idf-v6.1.1/components/esp_hal_touch_sens /tmp/idft/esp-idf-v6.1.1/components/esp_hal_twai /tmp/idft/esp-idf-v6.1.1/components/esp_hal_uart /tmp/idft/esp-idf-v6.1.1/components/esp_hal_usb /tmp/idft/esp-idf-v6.1.1/components/esp_hal_wdt /tmp/idft/esp-idf-v6.1.1/components/esp_hid /tmp/idft/esp-idf-v6.1.1/components/esp_http_client /tmp/idft/esp-idf-v6.1.1/components/esp_http_server /tmp/idft/esp-idf-v6.1.1/components/esp_https_ota /tmp/idft/esp-idf-v6.1.1/components/esp_https_server /tmp/idft/esp-idf-v6.1.1/components/esp_hw_support /tmp/idft/esp-idf-v6.1.1/components/esp_lcd /tmp/idft/esp-idf-v6.1.1/components/esp_libc /tmp/idft/esp-idf-v6.1.1/components/esp_local_ctrl /tmp/idft/esp-idf-v6.1.1/components/esp_mm /tmp/idft/esp-idf-v6.1.1/components/esp_netif /tmp/idft/esp-idf-v6.1.1/components/esp_netif_stack /tmp/idft/esp-idf-v6.1.1/components/esp_partition /tmp/idft/esp-idf-v6.1.1/components/esp_phy /tmp/idft/esp-idf-v6.1.1/components/esp_pm /tmp/idft/esp-idf-v6.1.1/components/esp_psram /tmp/idft/esp-idf-v6.1.1/components/esp_ringbuf /tmp/idft/esp-idf-v6.1.1/components/esp_rom /tmp/idft/esp-idf-v6.1.1/components/esp_security /tmp/idft/esp-idf-v6.1.1/components/esp_stdio /tmp/idft/esp-idf-v6.1.1/components/esp_system /tmp/idft/esp-idf-v6.1.1/components/esp_timer /tmp/idft/esp-idf-v6.1.1/components/esp_trace /tmp/idft/esp-idf-v6.1.1/components/esp_usb_cdc_rom_console /tmp/idft/esp-idf-v6.1.1/components/esp_wifi /tmp/idft/esp-idf-v6.1.1/components/espcoredump /tmp/idft/esp-idf-v6.1.1/components/esptool_py /tmp/idft/esp-idf-v6.1.1/components/fatfs /tmp/idft/esp-idf-v6.1.1/components/freertos /tmp/idft/esp-idf-v6.1.1/components/hal /tmp/idft/esp-idf-v6.1.1/components/heap /tmp/idft/esp-idf-v6.1.1/components/http_parser /tmp/idft/esp-idf-v6.1.1/components/ieee802154 /tmp/idft/esp-idf-v6.1.1/components/log /tmp/idft/esp-idf-v6.1.1/components/lwip /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/main /tmp/idft/esp-idf-v6.1.1/components/mbedtls /tmp/idft/esp-idf-v6.1.1/components/nvs_flash /tmp/idft/esp-idf-v6.1.1/components/nvs_sec_provider /tmp/idft/esp-idf-v6.1.1/components/openthread /tmp/idft/esp-idf-v6.1.1/components/partition_table /tmp/idft/esp-idf-v6.1.1/components/perfmon /tmp/idft/esp-idf-v6.1.1/components/protobuf-c /tmp/idft/esp-idf-v6.1.1/components/protocomm /tmp/idft/esp-idf-v6.1.1/components/pthread /tmp/idft/esp-idf-v6.1.1/components/rt /tmp/idft/esp-idf-v6.1.1/components/sdmmc /tmp/idft/esp-idf-v6.1.1/components/soc /tmp/idft/esp-idf-v6.1.1/components/spi_flash /tmp/idft/esp-idf-v6.1.1/components/spiffs /tmp/idft/esp-idf-v6.1.1/components/tcp_transport /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/components/tricore /tmp/idft/esp-idf-v6.1.1/components/ulp /tmp/idft/esp-idf-v6.1.1/components/unity /tmp/idft/esp-idf-v6.1.1/components/vfs /tmp/idft/esp-idf-v6.1.1/components/wear_levelling /tmp/idft/esp-idf-v6.1.1/components/wpa_supplicant /tmp/idft/esp-idf-v6.1.1/components/xtensa
+-- Configuring done (8.6s)
+-- Generating done (1.1s)
+-- Build files have been written to: /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc
+[1/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/hw_io.c.obj
+[2/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/hw_touch.c.obj
+[3/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/hw_store.c.obj
+[4/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/hw_servo.c.obj
+[5/15] Performing build step for 'bootloader'
+[1/1] cd /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc/bootloader && /tmp/idft/u/bin/python /tmp/idft/esp-idf-v6.1.1/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc/bootloader/bootloader.bin
+Bootloader binary size 0x49c0 bytes. 0x3640 bytes (42%) free.
+[6/15] No install step for 'bootloader'
+[7/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[8/15] Completed 'bootloader'
+[9/15] Building C object esp-idf/tricore/CMakeFiles/__idf_tricore.dir/src/tri_dev.c.obj
+[10/15] Linking C static library esp-idf/tricore/libtricore.a
+[11/15] Linking C static library esp-idf/main/libmain.a
+[12/15] Generating esp-idf/esp_system/ld/sections.ld
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/common/Kconfig.in:180: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/host/nimble/Kconfig.in:1124: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/bt/controller/esp32c3/Kconfig.in:649: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/esp_hw_support/./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/esp_mm/Kconfig:20: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/esp_system/./port/soc/esp32s3/Kconfig.memory:21: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: /tmp/idft/esp-idf-v6.1.1/components/openthread/Kconfig:106: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+Skipping linker fragment parsing, fragment files unchanged
+[13/15] Linking CXX executable trisense_fw.elf
+[14/15] Generating binary image from built executable
+esptool v5.7.0
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Generated /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc/trisense_fw.bin
+[15/15] cd /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc && /tmp/idft/u/bin/python /tmp/idft/esp-idf-v6.1.1/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc/partition_table/partition-table.bin /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc/trisense_fw.bin
+trisense_fw.bin binary size 0x3ab60 bytes. Smallest app partition is 0x100000 bytes. 0xc54a0 bytes (77%) free.
+Executing action: reconfigure
+Running cmake in directory /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc
+Executing "cmake -G Ninja -B /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/tmp/idft/u/bin/python -DESP_PLATFORM=1 -DCCACHE_ENABLE=False /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware"...
+Executing action: all (aliases: build)
+Running ninja in directory /workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc
+Executing "ninja all"...
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 2MB --flash-freq 80m 0x0 build_nc/bootloader/bootloader.bin 0x8000 build_nc/partition_table/partition-table.bin 0x10000 build_nc/trisense_fw.bin
+or from the "/workspace/scratch/731a5012d7d9/fw_inputs/trisense/firmware/build_nc" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"
+esptool v5.7.0
+Image size: 240480 bytes
+Detected image type: ESP32-S3
+
+ESP32-S3 Image Header
+=====================
+Image version: 1
+Entry point: 0x403756f8
+Segments: 6
+Flash size: 2MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32-S3 Extended Image Header
+==============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 9 (ESP32-S3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v0.99
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x0cb18  0x3c020020  0x00000018  DROM
+      1  0x03228  0x3fc91b00  0x0000cb38  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      2  0x002a8  0x40374000  0x0000fd68  MEM_INTERNAL, IRAM
+      3  0x1d318  0x42000020  0x00010018  IROM
+      4  0x0d7c8  0x403742a8  0x0002d338  MEM_INTERNAL, IRAM
+      5  0x00024  0x50000000  0x0003ab08  RTC_DATA
+
+ESP32-S3 Image Footer
+=====================
+Checksum: 0xc0 (valid)
+Validation hash: a47d65cfe1ca8a1a4891b3e7a8cf167a899ac2ab25667a4e71ef71afda3fbfe8 (valid)
+
+Application Information
+=======================
+Project name: trisense_fw
+App version: 0.2.0
+Compile time: Dec 18 2026 17:01:14
+ELF file SHA256: a45017fa0b983fbf5a10796d3cd5e44c224dd107bd1c9fd545fb303568fe2fa4
+ESP-IDF: v6.1.1
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 1.99
+MMU page size: 64 KB
+Secure version: 0
+esptool v5.7.0
+Image size: 18880 bytes
+Detected image type: ESP32-S3
+
+ESP32-S3 Image Header
+=====================
+Image version: 1
+Entry point: 0x403c8880
+Segments: 3
+Flash size: 2MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32-S3 Extended Image Header
+==============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 9 (ESP32-S3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v0.99
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x01068  0x3fce2820  0x00000018  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      1  0x00bbc  0x403c8700  0x00001088  MEM_INTERNAL, IRAM
+      2  0x02d3c  0x403cb700  0x00001c4c  MEM_INTERNAL, IRAM
+
+ESP32-S3 Image Footer
+=====================
+Checksum: 0x5d (valid)
+Validation hash: fb30e775a35bd873f5f79d39e99a333851c621ffb03efbd0d0592e8ec860d411 (valid)
+
+Bootloader Information
+======================
+Bootloader version: 1
+ESP-IDF: v6.1.1
+Compile time: Dec 18 2026 17:01:19

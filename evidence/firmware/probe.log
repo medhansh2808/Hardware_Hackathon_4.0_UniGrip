@@ -1,0 +1,4 @@
+  < {"t":"hello","dev":"trisense","fw":"0.2.0","proto":1,"idf":"sim","st":"DISARMED","touch_gpio":13,"grasp_gpio":9,"wrist_gpio":10,"line_max":160,"nc14":0,"cfg_ok":0}
+{'t': 'noise', 'seq': 2, 'n': 300, 'state': 'DISARMED', 'raw_min': 49996, 'raw_max': 50004, 'raw_mean': 50000.0, 'raw_std': 2.69, 'flt_min': 49997, 'flt_max': 50004, 'flt_mean': 50000.2, 'flt_std': 1.61}
+Simulation 59 telemetry rows in evidence/sim_probe.csv
+Link and sample availability only. Electrode response still requires a press test.

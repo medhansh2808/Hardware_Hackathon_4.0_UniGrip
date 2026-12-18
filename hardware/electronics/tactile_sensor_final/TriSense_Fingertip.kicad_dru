@@ -1,0 +1,4 @@
+(version 1)
+(rule "Wire termination holes intentionally drilled through bottom lands"
+ (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical' && A.Reference == 'J*' && B.Type == 'Pad' && A.Reference == B.Reference")
+ (constraint hole_clearance (min 0mm)))
