@@ -1,0 +1,9 @@
+(footprint "Header_1x03_P2.54_Wire" (version 20221018) (generator pcbnew) (layer "F.Cu") (tstamp dbadfad1-5644-43ae-8a21-e070eb15c11c) 
+(attr through_hole)
+(fp_text reference "REF**" (at 0 -3) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp b3f53afa-c82c-4bb5-94b1-05ad3fab66ef))
+(fp_text value "SENSE_GND_NC" (at 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp dd312446-09c9-4e28-b84f-83ddfdc0650f))
+
+(pad "1" thru_hole rect (at 0 0) (size 1.8 1.8) (drill 1) (layers "*.Cu" "*.Mask")  (tstamp c270f3c3-3efb-4092-a5a1-214388658d81))
+(pad "2" thru_hole circle (at 2.54 0) (size 1.8 1.8) (drill 1) (layers "*.Cu" "*.Mask")  (tstamp f5824f98-d448-4035-957f-2e8c45086339))
+(pad "3" thru_hole circle (at 5.08 0) (size 1.8 1.8) (drill 1) (layers "*.Cu" "*.Mask")  (tstamp d3125076-5935-425c-ba48-032c05555b4d))
+)

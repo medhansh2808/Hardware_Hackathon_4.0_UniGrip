@@ -1,0 +1,8 @@
+(footprint "Moving_Plate_12x15" (version 20221018) (generator pcbnew) (layer "F.Cu") (tstamp 52fa873a-7af6-4431-95ca-9f2a22c6a719) 
+(attr through_hole)
+(fp_text reference "REF**" (at 0 -3) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp 45fe3fab-f621-4ffd-8fda-a58cf9bf0bf8))
+(fp_text value "DETACHABLE_VANE" (at 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp 9f3c7785-4a09-4b75-8160-b8670e3f3d65))
+
+(pad "1" smd rect (at 0 0) (size 11 14) (layers "F.Cu")  (tstamp a1fb160e-6ce5-4f2f-892f-189ba128eaa4))
+(pad "1" thru_hole circle (at 3.2 5) (size 2 2) (drill 0.9) (layers "*.Cu" "B.Mask")  (tstamp 6aee8248-cef3-4d23-bc21-8a1f83ab6a61))
+)

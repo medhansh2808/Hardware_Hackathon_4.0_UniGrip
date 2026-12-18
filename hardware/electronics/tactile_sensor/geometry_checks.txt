@@ -1,0 +1,13 @@
+Programmatic geometry sanity checks only; NOT KiCad DRC/ERC.
+Net 1: connected top copper; edge clearance 1.600 mm
+Net 2: connected top copper; edge clearance 1.600 mm
+Net 3: connected top copper; edge clearance 0.500 mm
+Net 0: connected top copper; edge clearance 1.600 mm
+Net 1 to 2: 0.740 mm
+Net 1 to 3: 7.500 mm
+Net 2 to 3: 5.300 mm
+Net 0 to 1: 3.280 mm
+Net 0 to 2: 0.740 mm
+Net 0 to 3: 11.595 mm
+M2 hole 2.5: copper clearance 3.960 mm; edge clearance 1.400 mm
+M2 hole 19.5: copper clearance 1.032 mm; edge clearance 1.400 mm

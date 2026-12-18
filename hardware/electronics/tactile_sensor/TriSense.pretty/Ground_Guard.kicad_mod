@@ -1,0 +1,9 @@
+(footprint "Ground_Guard" (version 20221018) (generator pcbnew) (layer "F.Cu") (tstamp ecca9e3c-0c15-438e-997c-c33b1be53d31) 
+(attr smd)
+(fp_text reference "REF**" (at 0 -3) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp baf979a6-a43b-4798-92a7-e53c934bb87b))
+(fp_text value "GROUNDED_GUARD" (at 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp 9f370e69-153b-47a3-939d-d96cfca94455))
+
+(pad "1" smd rect (at -7.6 0) (size 1.2 19.4) (layers "F.Cu")  (tstamp ed25fe6d-efe4-4b9e-9655-a83bd97f1f84))
+(pad "1" smd rect (at 7.6 0) (size 1.2 19.4) (layers "F.Cu")  (tstamp 172e48c2-8477-40ad-b56c-3ae7e6dd5b30))
+(pad "1" smd rect (at 0 -9.1) (size 16.4 1.2) (layers "F.Cu")  (tstamp 23779966-c49c-4e87-ac1d-3474852e1323))
+)

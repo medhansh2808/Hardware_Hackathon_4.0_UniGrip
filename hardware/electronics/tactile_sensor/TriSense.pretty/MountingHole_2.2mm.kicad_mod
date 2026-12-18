@@ -1,0 +1,7 @@
+(footprint "MountingHole_2.2mm" (version 20221018) (generator pcbnew) (layer "F.Cu") (tstamp c9286b98-74be-4bd7-b76a-a1d1eeacc02a) 
+(attr through_hole)
+(fp_text reference "REF**" (at 0 -3) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp 0cc52d94-1580-461e-9ead-3df0bdc25a69))
+(fp_text value "M2_NPTH" (at 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))) (tstamp 0ca285b1-c8e3-49c4-9348-e2cad5a0ccea))
+
+(pad "" np_thru_hole circle (at 0 0) (size 2.2 2.2) (drill 2.2) (layers "*.Cu" "*.Mask")  (tstamp a3b2f53f-7c2e-4689-ab9f-cf4e5e16ae65))
+)

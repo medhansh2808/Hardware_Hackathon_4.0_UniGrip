@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "TriSense") (type "KiCad") (uri "${KIPRJMOD}/TriSense.pretty") (options "") (descr "TriSense custom footprints")))
