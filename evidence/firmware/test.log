@@ -1,0 +1,34 @@
+make: Entering directory '/workspace/scratch/731a5012d7d9/fw_inputs/trisense/tests/firmware'
+rm -f test_core /tmp/tri_out.jsonl
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -O1 -g -Wall -Wextra -Wshadow -I../../firmware/components/tricore/include -fsanitize=address,undefined -o test_core test_core.c ../../firmware/components/tricore/src/*.c -lm
+./test_core
+parser/protocol robustness
+configuration
+arming, bench mode, outputs
+calibration accept/reject
+    rest dev=4 sigma=1.5 span=400 thr=200 rel=100
+tactile limit latch / hysteresis / release
+watchdog, STOP, fresh activation, RELEASE
+sensor faults
+max approach time
+boot state, wrist clamp
+filter step response (measured, not promised)
+    median=1 ema_a=256 -> 90% of a step after  1 samples (10 ms @100 Hz)
+    median=1 ema_a=128 -> 90% of a step after  4 samples (40 ms @100 Hz)
+    median=1 ema_a= 64 -> 90% of a step after  8 samples (80 ms @100 Hz)
+    median=3 ema_a=256 -> 90% of a step after  2 samples (20 ms @100 Hz)
+    median=3 ema_a=128 -> 90% of a step after  5 samples (50 ms @100 Hz)
+    median=3 ema_a= 64 -> 90% of a step after  9 samples (90 ms @100 Hz)
+    median=5 ema_a=256 -> 90% of a step after  3 samples (30 ms @100 Hz)
+    median=5 ema_a=128 -> 90% of a step after  6 samples (60 ms @100 Hz)
+    median=5 ema_a= 64 -> 90% of a step after 10 samples (100 ms @100 Hz)
+    median=7 ema_a=256 -> 90% of a step after  4 samples (40 ms @100 Hz)
+    median=7 ema_a=128 -> 90% of a step after  7 samples (70 ms @100 Hz)
+    median=7 ema_a= 64 -> 90% of a step after 11 samples (110 ms @100 Hz)
+UniGrip: watchdog, endstop, cap and wrist
+
+114 checks passed, 0 failed
+python3 check_jsonl.py /tmp/tri_out.jsonl
+jsonl check: 2987 lines, 0 invalid
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -O1 -g -Wall -Wextra -Wshadow -I../../firmware/components/tricore/include -o sim_device sim_device.c ../../firmware/components/tricore/src/*.c -lm
+make: Leaving directory '/workspace/scratch/731a5012d7d9/fw_inputs/trisense/tests/firmware'

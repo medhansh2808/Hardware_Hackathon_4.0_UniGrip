@@ -177,7 +177,7 @@ The planned software architecture consists of the following modules.
 
 ### Tactile-Aware Shared Autonomy
 
-The proposed controller limits further grasp closure when a calibrated
+The implemented firmware controller limits further grasp closure when a calibrated
 compression target is reached, even when the operator requests
 additional closure.
 
@@ -200,64 +200,64 @@ reproduction, manufacturing and further development.
 | [Geometry Checks](hardware/electronics/tactile_sensor/geometry_checks.txt) | Existing PCB geometry verification records |
 | [Capacitive Sensing](docs/capacitive_sensing.md) | Operating principle, calibration and limitations |
 
-### Repository Structure
+### Engineering Resources
 
-```text
-UniGrip/
-├── README.md
-├── assets/
-│   └── renders/
-├── docs/
-│   ├── README.md
-│   └── capacitive_sensing.md
-└── hardware/
-    ├── README.md
-    ├── mechanical/
-    │   ├── README.md
-    │   └── stl/transmission/
-    └── electronics/
-        └── tactile_sensor/
-            ├── README.md
-            ├── KiCad project files
-            ├── Custom symbol library
-            ├── Custom footprint library
-            └── Design and validation notes
-```
-
-Accepted mechanical manufacturing files are available. Remaining CAD,
-controller electronics, firmware and experimental resources will be
-added as their authoritative revisions are integrated.
+| Resource | Description |
+| --- | --- |
+| [Firmware](firmware/) | ESP32-S3 controller |
+| [Host utilities](host/) | Control and diagnostics |
+| [Vision station](station/) | Webcam teleoperation |
+| [Controller PCB](hardware/electronics/controller/) | Editable KiCad source |
+| [Final tactile PCB](hardware/electronics/tactile_sensor_final/) | Fixed and moving electrodes |
+| [Fabrication](hardware/electronics/fabrication/) | Manufacturing files |
+| [UG6 mechanics](hardware/mechanical/UG6/) | Mechanical engineering |
+| [Wrist](hardware/mechanical/wrist/) | Wrist mechanism |
+| [Test evidence](evidence/firmware/reproduced/) | Reproduced validation |
+| [Technical documentation](docs/) | Engineering documentation |
 
 ## Experimental Evaluation
 
-The planned evaluation covers:
+| Metric | Result |
+| --- | --- |
+| Firmware regression checks | 114 passed, 0 failed |
+| JSONL validation | 2987 valid messages |
+| Simulated control cycle | PASS |
+| Telemetry probe | 60 samples |
+| Controller frequency | 100 Hz |
 
-- Capacitive sensor response and repeatability.
-- Electrical noise during servo operation.
-- Adaptive grasping across different object geometries.
-- Position-only versus tactile-aware grasping.
-- Grasp retention during wrist rotation.
-- Vision teleoperation latency.
-- Contact-aware skill replay.
+The simulated tactile controller limited a requested grasp
+command of 800 to 309 after detecting contact.
 
-Measured results, experimental conditions and raw data will be
-published in the repository after physical testing.
+These are normalized controller commands, not measured
+physical forces or servo angles.
+
+To reproduce from the repository root:
+
+    make -C tests/firmware test sim_device
+    python3 host/check_sim.py
+    python3 host/probe.py --sim tests/firmware/sim_device
+
+Physical hardware validation remains pending.
 
 ## Development Status
 
 | Subsystem | Status |
 | --- | --- |
-| Capacitive fingertip PCB | Design source available |
-| Controller PCB | Repository import pending |
-| Mechanical design | Three transmission STLs accepted; remaining parts pending |
-| Embedded firmware | Integration pending |
-| Vision teleoperation | Integration pending |
-| Tactile calibration | Physical validation pending |
-| Shared autonomy | Physical validation pending |
-| Experimental evaluation | Pending |
+| Controller PCB | Source integrated |
+| Tactile PCB | Final revision integrated |
+| Fabrication files | Integrated |
+| Mechanical design | UG6 documented |
+| Wrist mechanism | Reinstated and submitted for printing |
+| Firmware | v0.2.0 integrated |
+| Firmware tests | 114/114 passed |
+| Simulated tactile protection | Passed |
+| Vision station | Application source integrated |
+| Physical commissioning | Pending validation |
+| Integrated manipulation | Pending validation |
 
-Design objectives and theoretical calculations are distinguished
-from experimentally validated performance throughout this repository.
+CAD redistribution and third-party runtime assets
+remain subject to licensing review.
+
 
 ---
 
@@ -272,13 +272,3 @@ PCB Cupid Hardware Hackathon 4.0
 **UniGrip — See. Feel. Adapt.**
 
 </div>
-
-## Accepted Mechanical Components
-
-- [Large Gear](hardware/mechanical/stl/transmission/large_gear.stl)
-- [Small Gear](hardware/mechanical/stl/transmission/small_gear.stl)
-- [Gear Support](hardware/mechanical/stl/transmission/gear_support.stl)
-
-[Mechanical Design](hardware/mechanical/README.md)
-
-Remaining mechanical components are pending approval.

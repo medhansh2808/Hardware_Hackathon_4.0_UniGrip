@@ -1,0 +1,1 @@
+(footprint "M2"(version 20221018)(generator pcbnew)(layer "F.Cu")(attr exclude_from_pos_files exclude_from_bom board_only)(pad "" np_thru_hole circle(at 0 0)(size 2.2 2.2)(drill 2.2)(layers "*.Cu" "*.Mask")(clearance 1.55)))

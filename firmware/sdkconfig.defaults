@@ -1,0 +1,14 @@
+# TriSense firmware defaults. Target: ESP32-S3 (idf.py set-target esp32s3)
+CONFIG_IDF_TARGET="esp32s3"
+# 10 ms control tick must be exact: 1 kHz FreeRTOS tick
+CONFIG_FREERTOS_HZ=1000
+# protocol parser + calibration use a few KB of stack
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# keep ESP_LOG chatter off the protocol link (host ignores non-JSON lines anyway)
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+# native USB (GPIO19/20) is the host link; change in menuconfig -> TriSense if the board uses a UART bridge
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# any panic/WDT reset reboots into DISARMED with PWM off (the safe state)
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5

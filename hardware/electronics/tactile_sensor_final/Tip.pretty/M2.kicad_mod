@@ -1,0 +1,1 @@
+(footprint "M2" (version 20221018)(generator pcbnew)(layer "B.Cu")(attr exclude_from_pos_files exclude_from_bom board_only)(fp_text reference "H2"(at 0 0)(layer "B.SilkS") hide (effects(font(size 1.27 1.27))))(fp_text value "M2"(at 0 0)(layer "B.SilkS") hide (effects(font(size 1.27 1.27))))(pad "" np_thru_hole circle(at 0 0)(size 2.2 2.2)(drill 2.2)(layers "*.Cu")))

@@ -1,0 +1,1 @@
+(footprint "E2" (version 20221018)(generator pcbnew)(layer "B.Cu")(fp_text reference "E2"(at 0 0)(layer "B.SilkS") hide (effects(font(size 1 1))(justify mirror)))(fp_text value "Moving plate 11 x 14"(at 0 0)(layer "B.SilkS") hide (effects(font(size 1 1))(justify mirror)))(pad "1" smd roundrect(at 0.0 0)(size 11 14)(roundrect_rratio 0.090909091)(layers "B.Cu")))

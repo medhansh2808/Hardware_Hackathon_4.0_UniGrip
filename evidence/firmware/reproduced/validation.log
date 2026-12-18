@@ -1,0 +1,52 @@
+make: Entering directory '/home/kartik/UniGrip/tests/firmware'
+./test_core
+parser/protocol robustness
+configuration
+arming, bench mode, outputs
+calibration accept/reject
+    rest dev=4 sigma=1.5 span=400 thr=200 rel=100
+tactile limit latch / hysteresis / release
+watchdog, STOP, fresh activation, RELEASE
+sensor faults
+max approach time
+boot state, wrist clamp
+filter step response (measured, not promised)
+    median=1 ema_a=256 -> 90% of a step after  1 samples (10 ms @100 Hz)
+    median=1 ema_a=128 -> 90% of a step after  4 samples (40 ms @100 Hz)
+    median=1 ema_a= 64 -> 90% of a step after  8 samples (80 ms @100 Hz)
+    median=3 ema_a=256 -> 90% of a step after  2 samples (20 ms @100 Hz)
+    median=3 ema_a=128 -> 90% of a step after  5 samples (50 ms @100 Hz)
+    median=3 ema_a= 64 -> 90% of a step after  9 samples (90 ms @100 Hz)
+    median=5 ema_a=256 -> 90% of a step after  3 samples (30 ms @100 Hz)
+    median=5 ema_a=128 -> 90% of a step after  6 samples (60 ms @100 Hz)
+    median=5 ema_a= 64 -> 90% of a step after 10 samples (100 ms @100 Hz)
+    median=7 ema_a=256 -> 90% of a step after  4 samples (40 ms @100 Hz)
+    median=7 ema_a=128 -> 90% of a step after  7 samples (70 ms @100 Hz)
+    median=7 ema_a= 64 -> 90% of a step after 11 samples (110 ms @100 Hz)
+UniGrip: watchdog, endstop, cap and wrist
+
+114 checks passed, 0 failed
+python3 check_jsonl.py /tmp/tri_out.jsonl
+jsonl check: 2987 lines, 0 invalid
+make: 'sim_device' is up to date.
+make: Leaving directory '/home/kartik/UniGrip/tests/firmware'
+{"t": "hello", "dev": "trisense", "fw": "0.2.0", "proto": 1, "idf": "sim", "st": "DISARMED", "touch_gpio": 13, "grasp_gpio": 9, "wrist_gpio": 10, "line_max": 160, "nc14": 0, "cfg_ok": 0}
+{"t": "ack", "c": "CAL_START", "seq": 2, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_REST", "seq": 3, "ok": 1, "st": "CALIBRATING"}
+{"t": "cal", "ph": "rest", "ok": 1, "err": "OK", "n": 200, "base": 50000, "dev": 4, "sig10": 15, "drift": 0}
+{"t": "ack", "c": "CAL_PRESS", "seq": 4, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS_END", "seq": 5, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS", "seq": 6, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS_END", "seq": 7, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS", "seq": 8, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_PRESS_END", "seq": 9, "ok": 1, "st": "CALIBRATING"}
+{"t": "ack", "c": "CAL_ACCEPT", "seq": 10, "ok": 1, "st": "CALIBRATING"}
+{"t": "cal", "ph": "accept", "ok": 1, "sign": 1, "span": 399, "minp": 399, "thr": 199, "rel": 99, "vlo": 48400, "vhi": 51600, "base": 50000}
+{"t": "ack", "c": "ARM", "seq": 11, "ok": 1, "st": "READY"}
+{"t": "ev", "e": "LIMIT", "us": 70472371215, "g": 309, "comp": 298, "thr": 199, "lat_us": 18}
+{"t": "tel", "us": 70473171197, "st": "TACTILE_LIMIT", "raw": 50401, "flt": 50400, "base": 50000, "d": 400, "ci": 1002, "thr": 199, "rq_g": 800, "cm_g": 309, "rq_w": 500, "cm_w": 500, "arm": 1, "act": 0, "lim": 1, "flt_r": "NONE", "stop": "COMMS", "seq": 46, "age": 398, "prot": 1, "sok": 1, "cal": 1, "endstop": 0}
+{"t": "ack", "c": "RELEASE", "seq": 57, "ok": 1, "st": "TACTILE_LIMIT"}
+{"t": "tel", "us": 70473951197, "st": "READY", "raw": 49998, "flt": 49999, "base": 50000, "d": -1, "ci": -2, "thr": 199, "rq_g": 0, "cm_g": 0, "rq_w": 500, "cm_w": 500, "arm": 1, "act": 0, "lim": 0, "flt_r": "NONE", "stop": "RELEASED", "seq": 46, "age": 1178, "prot": 1, "sok": 1, "cal": 1, "endstop": 0}
+{"t": "ack", "c": "DISARM", "seq": 58, "ok": 1, "st": "DISARMED"}
+{"t": "tel", "us": 70474001256, "st": "DISARMED", "raw": 49999, "flt": 49999, "base": 50000, "d": -1, "ci": -2, "thr": 199, "rq_g": 0, "cm_g": 0, "rq_w": 500, "cm_w": 500, "arm": 0, "act": 0, "lim": 0, "flt_r": "NONE", "stop": "USER", "seq": 46, "age": 1228, "prot": 0, "sok": 1, "cal": 1, "endstop": 0}
+PASS simulation only

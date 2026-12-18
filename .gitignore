@@ -38,3 +38,13 @@ Thumbs.db
 
 # Secrets
 .env
+
+# Manufacturing deliverables
+!hardware/electronics/fabrication/*.zip
+!hardware/electronics/tactile_sensor_final/CAM/*.zip
+
+# Host test executables
+/tests/firmware/test_core
+/tests/firmware/sim_device
+/simulation.csv
+/quiet.csv

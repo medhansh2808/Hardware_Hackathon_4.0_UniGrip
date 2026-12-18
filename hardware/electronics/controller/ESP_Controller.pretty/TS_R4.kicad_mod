@@ -1,0 +1,1 @@
+(footprint "TS_R4" (version 20221018)(generator pcbnew)(layer "B.Cu")(attr smd)(fp_text reference "REF**" (at 0 0)(layer "B.SilkS") hide (effects(font(size 1 1))))(fp_text value "4k7 OPT" (at 0 0)(layer "B.SilkS") hide (effects(font(size 1 1))))(pad "1" smd rect(at 0 0)(size 1.42 1.25)(layers "B.Cu" "B.Mask"))(pad "2" smd rect(at 0 -2)(size 1.42 1.25)(layers "B.Cu" "B.Mask")))

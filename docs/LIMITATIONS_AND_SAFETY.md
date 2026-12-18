@@ -1,0 +1,2 @@
+# Limitations and safety
+No calibrated force control, encoders or current sensing. One sensor cannot guarantee contact on every finger. PLA stiffness, friction, transmission travel and wrist load capacity require physical validation. Avoid fingers near moving links, disconnect power before adjustments, use conservative servo limits and stop on binding or overheating. Keep wrist disabled until commissioned. No unsupported payload, precision or reliability claims.

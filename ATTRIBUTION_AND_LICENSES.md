@@ -1,0 +1,2 @@
+# Attribution and release gates
+Fin Ray geometry and reference hand are third-party-derived; exact authors, source URLs and license permissions require confirmation. Do not redistribute restricted geometry or derivatives until cleared. Credit original authors in final release. KiCad library assets and firmware dependencies retain their respective licenses. Team-owned files require team approval of an open-source license. No license has been assigned by this package.

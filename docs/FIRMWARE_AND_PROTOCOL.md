@@ -1,0 +1,2 @@
+# Firmware and protocol
+UniGrip FW 0.2.0; ESP-IDF 6.1.1; internal protocol name trisense. Strict JSON Lines over native USB Serial/JTAG, reported 100 Hz control tick. Embedded calibration, tactile threshold, watchdog and fault handling. Wrist disabled by default (w_enable=0); enable only after separate commissioning. Exact command schema, flash offsets and binaries must come from the released firmware package; do not guess. Source and logs are not included in this documentation snapshot.

@@ -1,0 +1,4 @@
+# Project description
+**Short:** UniGrip combines a mechanically coupled three-finger grasp, passive compliant fingers and a custom capacitive fingertip to detect contact and limit squeezing, with an independently actuated wrist in the intended prototype.
+
+**Long:** Conventional low-cost grippers often close to a predetermined position regardless of object shape. UniGrip explores a lower-cost alternative for educational robotics and light object handling. A worm transmission couples three fingers, two of which use passive Fin Ray geometry. The third carries a guided moving electrode and fixed sensing electrode on custom PCBs. An ESP32-S3 monitors tactile counts and stops further closing at a calibrated threshold. A second MG995 is intended to rotate the wrist. The contribution is the integration of custom sensing, electronics, mechanical adaptation and embedded control, not invention of Fin Ray or worm gearing. Hardware validation is pending.

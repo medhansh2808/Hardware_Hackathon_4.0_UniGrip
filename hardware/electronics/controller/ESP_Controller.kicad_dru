@@ -1,0 +1,5 @@
+(version 1)
+(rule "Narrow necks between J2 and J14 pads"
+ (condition "A.Type == 'Track' && A.Width <= 0.3mm")
+ (constraint track_width (min 0.3mm))
+ (constraint clearance (min 0.2mm)))
