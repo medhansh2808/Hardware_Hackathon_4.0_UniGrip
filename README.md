@@ -23,6 +23,28 @@ PCB Cupid Hardware Hackathon 4.0
 
 ---
 
+## See the tactile stop in 60 seconds
+
+**19 December 2026 · post-submission engineering update.** The operator requests closure. A single instrumented finger can limit further movement of the shared grasp command. Both passive fingers share that drive.
+
+[Offline demonstration](station_mirror/reflex19/reflex.html) · [Controller trials](station_mirror/reflex19/trials.csv) · [Bench evidence](evidence/hardware/MEASURED_RESULTS.md) · [Reproduction guide](station_mirror/reflex19/README.md)
+
+Download the HTML and open it locally. Select **Play cycle**, **Watchdog** and **Disarm**. To run a new simulation from the repository root on Linux with Python 3.9+, Make and a C compiler, run
+
+```bash
+make -B -C tests/firmware sim_device && python3 host/reflex_report.py
+```
+
+| Evidence | Observation | Scope |
+|---|---|---|
+| Loose PCB bench event at 11:57 IST | 7,617 counts against a 6,749 threshold | Internal LIMIT timing of 53 µs excludes sensor sampling and mechanics |
+| C controller on a laptop | All ten recorded trials held at 307/1000 for a request of 800/1000 | Identical synthetic input settings. Timing can vary on a rerun. |
+| MuJoCo egg comparison | 2.69 N peak with limiting, 3.31 N without | Summed model loads. The illustrative 3.2 N threshold lies between those peaks. |
+
+The electrode measures one signal. Contact maps and loads come from the model. Physical shaft movement, safe egg handling and cap opening remain unverified.
+
+---
+
 ## Overview
 
 Traditional low-cost robotic grippers often close to a predetermined position without understanding whether they have contacted an object. This can result in excessive squeezing, unstable grasps and damage to delicate objects.

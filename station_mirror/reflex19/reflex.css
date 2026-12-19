@@ -1,0 +1,15 @@
+#source{font:600 12px monospace;color:#78e5cf;padding:7px 10px;background:#123934;border-radius:6px}
+#padlab{padding:12px 15px;border:1px solid #315c63;background:linear-gradient(110deg,#182e38,#17202b);margin-bottom:12px}
+#padlab .labgrid{display:grid;grid-template-columns:1.18fr 1.1fr 1fr;gap:20px;align-items:center}
+#pstate{font:600 12px monospace;letter-spacing:1px}
+#guideword{font-size:17px;font-weight:640;line-height:1.2;margin:5px 0 8px}
+#padlab button{padding:7px 10px;font-size:12px}
+#electrode{width:56px;height:68px;border:4px solid #2a7370;color:#09232d;display:grid;place-items:center;border-radius:5px;font:bold 15px monospace}
+#padtrace{width:100%;height:65px;background:#0e1a24;border-radius:6px}
+#padlab small{font-size:11px}
+#padlab .meter{height:6px;background:#30404d;margin:4px 0 7px;border-radius:6px;overflow:hidden}
+.meter i{height:100%;display:block;background:#6ce6ca}#ask{background:#ffbc72}
+#padlab output{font:600 13px monospace}
+#padnotes{font:12px/1.65 monospace}
+.haspad:not(.mirror) #scene{height:clamp(300px,42vh,515px)}
+@media(max-width:920px){#padlab .labgrid{grid-template-columns:1fr}.labgrid>div{min-width:0}}
