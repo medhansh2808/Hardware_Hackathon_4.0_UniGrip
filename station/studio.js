@@ -10,8 +10,8 @@ async function send(c,fields={}){
  }catch(e){follow=held=false;error(String(e));return false}
 }
 async function graphics(geoms){
- const meshes=await (await fetch('/mesh')).json(),el=$('scene'),gl=new T.WebGLRenderer({antialias:true,alpha:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.005,3);
- gl.setPixelRatio(Math.min(devicePixelRatio,1.45));el.append(gl.domElement)
+ const meshes=await (await fetch('/mesh')).json(),el=$('scene'),gl=new T.WebGLRenderer({antialias:false,alpha:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.005,3);
+ gl.setPixelRatio(Math.min(devicePixelRatio,1));el.append(gl.domElement)
  for(let [i,g] of geoms.entries()){
   if(g.n==='table'||!g.n){parts.push(null);continue}
   let geo=new T.BufferGeometry()
@@ -19,25 +19,109 @@ async function graphics(geoms){
    let x=meshes[g.mesh];geo.setAttribute('position',new T.Float32BufferAttribute(x.v,3));geo.setIndex(x.f);geo.computeVertexNormals()
   }else{geo=new T.CylinderGeometry(g.size[0],g.size[0],g.size[1]*2,64);geo.rotateX(Math.PI/2)}
   const obj=new T.Mesh(geo,new T.MeshStandardMaterial({color:new T.Color(...g.rgba.slice(0,3)),side:T.DoubleSide,roughness:.58,metalness:.18}));
+  if(g.n==='part'){
+   // Visual witness stripe only, no changes to collision geometry.
+   const paint=new T.MeshBasicMaterial({color:0x182539})
+   let mark=new T.Mesh(new T.BoxGeometry(.023,.003,.0005),paint);mark.position.set(.011,0,g.size[1]);obj.add(mark)
+   mark=new T.Mesh(new T.BoxGeometry(.0005,.003,g.size[1]*2),paint);mark.position.x=g.size[0];obj.add(mark)
+  }
   obj.matrixAutoUpdate=false;scene.add(obj);parts.push(obj)
  }
- let grid=new T.GridHelper(.64,32,0x5d7891,0x324354);grid.rotation.x=Math.PI/2;scene.add(grid)
+ let grid=new T.GridHelper(.64,32,0x5d7891,0x324354);grid.rotation.x=Math.PI/2;if(bottle)grid.position.z=-.095;scene.add(grid)
  scene.add(new T.AmbientLight(0xffffff,.78));let light=new T.DirectionalLight(0xfff8ec,1.65);light.position.set(.5,-.7,.9);scene.add(light)
- let yaw=-.95,tilt=.26,dist=.51,drag=false;
+ let yaw=-.95,tilt=.26,dist=bottle?.52:.49,drag=false;
  el.onpointerdown=e=>{drag=true;el.setPointerCapture(e.pointerId)};el.onpointerup=el.onpointercancel=()=>drag=false
  el.onpointermove=e=>{if(drag){yaw-=e.movementX*.01;tilt=Math.max(.01,Math.min(1.5,tilt+e.movementY*.008))}}
  el.onwheel=e=>{e.preventDefault();dist=Math.max(.18,Math.min(.85,dist+.00045*e.deltaY))}
  new ResizeObserver(()=>{gl.setSize(el.clientWidth,el.clientHeight);cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix()}).observe(el)
- render=r=>{
-  for(let [i,obj] of parts.entries())if(obj){let [x,y,z,...a]=r.pose[i];obj.matrix.set(...a.slice(0,3),x,...a.slice(3,6),y,...a.slice(6),z,0,0,0,1);obj.matrixWorldNeedsUpdate=true}
-  markers.forEach(x=>x.visible=false)
-  r.spots.forEach(([x,y,z,f],i)=>{
-   if(!markers[i]){markers[i]=new T.Mesh(new T.SphereGeometry(.0028,12,10),new T.MeshBasicMaterial());scene.add(markers[i])}
-   let m=markers[i];m.position.set(x,y,z);m.visible=true;m.material.color.setRGB(1,Math.max(.04,1-f),.04)
+ const focus=bottle?.081:.133
+ let frames=[],clock=0,origin=0,fps=0,prev=0
+ const rot=new T.Matrix4(),unit=new T.Vector3(1,1,1)
+ function receive(r){
+  if(!r.pose||r.pose.length!==parts.length)return
+  const t=performance.now()
+  if(!frames.length||r.time<frames.at(-1).time||r.time-frames.at(-1).time>.2){
+   frames=[];origin=t-1000*r.time/r.speed;clock=r.time
+  }
+  if(frames.at(-1)?.time===r.time)return
+  frames.push({time:r.time,spots:r.spots,poses:r.pose.map(([x,y,z,...a])=>{
+   rot.set(...a.slice(0,3),0,...a.slice(3,6),0,...a.slice(6),0,0,0,0,1)
+   return [new T.Vector3(x,y,z),new T.Quaternion().setFromRotationMatrix(rot).normalize()]
+  })})
+  if(frames.length>10)frames.shift()
+  origin=origin*.88+(t-r.time*1000/r.speed)*.12
+ }
+ function animate(t){
+  requestAnimationFrame(animate)
+  if(!frames.length||document.hidden)return
+  clock=Math.max(clock,Math.min(frames.at(-1).time,(t-origin-48)*(latest.speed||1)/1000))
+  while(frames.length>2&&frames[1].time<=clock)frames.shift()
+  let a=frames[0],b=frames[1]||a,k=Math.min(1,Math.max(0,(clock-a.time)/(b.time-a.time||1)))
+  for(let i=0;i<parts.length;i++){
+   let o=parts[i];if(!o)continue
+   o.position.copy(a.poses[i][0]).lerp(b.poses[i][0],k)
+   o.quaternion.copy(a.poses[i][1]).slerp(b.poses[i][1],k)
+   o.matrix.compose(o.position,o.quaternion,unit);o.matrixWorldNeedsUpdate=true
+  }
+  markers.forEach(m=>m.visible=false)
+  a.spots.forEach(([x,y,z,f],i)=>{
+   if(!markers[i]){
+    let m=new T.Mesh(new T.SphereGeometry(.0023,10,8),new T.MeshBasicMaterial({transparent:true,opacity:.83,depthTest:false}))
+    m.renderOrder=2;markers.push(m);scene.add(m)
+   }
+   let m=markers[i];m.position.set(x,y,z);m.visible=f>.005;m.material.color.setRGB(1,Math.max(.045,1-f),.05)
   })
-  cam.up.set(0,0,1);cam.position.set(dist*Math.cos(tilt)*Math.cos(yaw),dist*Math.cos(tilt)*Math.sin(yaw),.133+dist*Math.sin(tilt));cam.lookAt(0,0,.133);gl.render(scene,cam)
+  cam.up.set(0,0,1);cam.position.set(dist*Math.cos(tilt)*Math.cos(yaw),dist*Math.cos(tilt)*Math.sin(yaw),focus+dist*Math.sin(tilt));cam.lookAt(0,0,focus)
+  gl.render(scene,cam)
+  if(t-prev>=1000){$('fps').textContent=Math.round(fps*1000/(t-prev))+' fps';prev=t;fps=0}
+  fps++
+ }
+ render=receive;requestAnimationFrame(animate)
+}
+let bottle=false,track=[]
+function heat(r){
+ const c=$('heat').getContext('2d'),w=700,h=200
+ c.fillStyle='#101e30';c.fillRect(0,0,w,h)
+ c.strokeStyle='#25425a';c.lineWidth=1
+ for(let x=0;x<w;x+=35){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}
+ for(let y=0;y<h;y+=25){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+ if(!sim){
+  let t=r.tel,v=Math.max(0,Math.min(1,t.ci/1000||0))
+  if(t.cal&&t.sok&&r.mode!=='disconnected'){
+   c.fillStyle='hsl('+Math.round(170-165*v)+',80%,'+(18+35*v)+'%)';c.fillRect(95,40,510,120)
+   c.fillStyle='white';c.font='bold 31px system-ui';c.fillText('Single pad   '+Math.round(v*100)+'% of span',138,113)
+  }
+  return
+ }
+ // Unwrap the actual contact points in the object's local frame.
+ let [x,y,z,...m]=r.pose[objIndex]
+ for(let [a,b,d,f] of r.spots){
+  a-=x;b-=y;d-=z
+  let u=a*m[0]+b*m[3]+d*m[6],v=a*m[1]+b*m[4]+d*m[7],s=a*m[2]+b*m[5]+d*m[8]
+  let px=w*(.5+Math.atan2(v,u)/(2*Math.PI)),py=h*(.5-s/(bottle?.028:.060))
+  if(f<.001)continue
+  for(let i of [-w,0,w]){
+   let l=px+i,g=c.createRadialGradient(l,py,0,l,py,53)
+   g.addColorStop(0,f>1?'#ff6348':f>.4?'#ffd261':'#6cf4db');g.addColorStop(.53,'#16c0b28a');g.addColorStop(1,'#11aaff00')
+   c.globalAlpha=Math.min(1,Math.sqrt(f));c.fillStyle=g;c.fillRect(l-54,py-54,108,108)
+  }
+ }
+ c.globalAlpha=1
+ $('loads').textContent=r.forces.map((f,i)=>['Pad ','A ','B '][i]+f.toFixed(2)+' N').join('    ·    ')
+ if(bottle){
+  $('capdata').textContent=r.phase+'   /   '+Math.max(0,r.turn).toFixed(1)+'°   /   Stroke '+r.stroke+' of 9'
+  if(!track.length||r.time<track.at(-1)[0])track=[]
+  if(!track.length||r.time>track.at(-1)[0]+.04&&r.time<=32)track.push([r.time,r.turn])
+  const a=$('turnplot').getContext('2d')
+  a.fillStyle='#101e30';a.fillRect(0,0,680,160)
+  a.strokeStyle='#32465e';a.lineWidth=1
+  for(let i=1;i<9;i++){a.beginPath();a.moveTo(21.25*(1+3.3*i),0);a.lineTo(21.25*(1+3.3*i),160);a.stroke()}
+  a.strokeStyle='#ffbf66';a.lineWidth=3;a.beginPath();for(const [t,d] of track)a.lineTo(t*21.25,153-d*.398);a.stroke()
+  $('label').textContent='48 MM CAP    /    25 G    /    SIMULATION  '+r.speed+'×'
+  $('progress').value=Math.max(0,r.turn)
  }
 }
+let objIndex
 function sliders(){
  $('gv').textContent=percent($('g').value/1000);$('zv').textContent=$('z').value+' mm';$('wv').textContent=$('rotate').checked?(sim?(+$('w').value*.0573).toFixed(1)+'°':String(500+(+$('w').value))):'Locked'
 }
@@ -61,7 +145,7 @@ $('hold').onpointerdown=async e=>{e.currentTarget.setPointerCapture(e.pointerId)
 $('hold').onlostpointercapture=()=>{if(held)halt()}
 setInterval(async()=>{if(!held||pending)return;pending=true;await send('move',{g:+$('g').value,w:$('rotate').checked?500+Number($('w').value):latest.tel.cm_w});pending=false},55)
 function display(r){
- latest=r
+ heat(r);latest=r
  let t=r.tel||{},a=sim?r.request:t.rq_g/1000,b=sim?r.cmd:t.cm_g/1000;
  $('status').textContent=r.mode.toUpperCase()+'  /  '+(sim?(r.lost?'TRACKING LOST':r.auto?'SCRIPTED':follow?'FOLLOW':'MANUAL'):(t.st||'WAIT'))
  $('rq').textContent=Number.isFinite(a)?percent(a):'—';$('cmd').textContent=Number.isFinite(b)?percent(b):'—'
@@ -83,8 +167,9 @@ function display(r){
   $('feedback').textContent='Stop '+(t.stop||'—')+' · Fault '+(t.flt_r||'—')+' · '+(r.allow?'Operator gate':'Monitor & calibration only')
   $('read').textContent=r.msg;$('label').textContent='USB / '+r.mode+' · camera commands isolated'
  }
- const {pose,spots,...report}=r;$('diag').textContent=JSON.stringify(report,null,2)
- let row=sim?{s:r.time,mm:r.pad,threshold:.2,request:a,command:b,height:r.rise,wrist:r.wrist,f0:r.forces[0],f1:r.forces[1],f2:r.forces[2]}:{s:t.us/1e6,counts:t.flt,threshold:t.base+Math.sign(t.ci*t.d||1)*t.thr,raw:t.raw,delta:t.d,ci:t.ci,request:a,command:b,arm:t.arm,limit:t.lim}
+ const {pose,spots,...report}=r;if(!$('eng').hidden)$('diag').textContent=JSON.stringify(report,null,2)
+ let row=sim?{s:r.time,mm:r.pad,threshold:.2,request:a,command:b,height:r.rise,wrist:r.wrist,turn:r.turn||0,threadReleased:Number(r.free||0),f0:r.forces[0],f1:r.forces[1],f2:r.forces[2]}:{s:t.us/1e6,counts:t.flt,threshold:t.base+Math.sign(t.ci*t.d||1)*t.thr,raw:t.raw,delta:t.d,ci:t.ci,request:a,command:b,arm:t.arm,limit:t.lim}
+ if(hist.length&&row.s<hist.at(-1).s)hist=[]
  if(!Number.isFinite(row.s)||row.s===hist.at(-1)?.s)return
  hist.push(row);if(hist.length>15000)hist.shift()
  let rows=hist.slice(-240),k=sim?'mm':'counts',ys=rows.flatMap(x=>[x[k],x.threshold]).filter(Number.isFinite),lo=sim?-.05:Math.min(...ys)-5,hi=sim?.42:Math.max(...ys)+5
@@ -96,7 +181,18 @@ function display(r){
 $('csv').onclick=()=>{if(!hist.length)return;let a=document.createElement('a');a.download='unigrip-'+latest.mode+'.csv';a.href=URL.createObjectURL(new Blob([[Object.keys(hist[0]),...hist.map(x=>Object.values(x).map(y=>Number(y)))].join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 async function main(){
  const init=await(await fetch('/init')).json();key=init.key;sim=!!init.geoms.length
+ bottle=!!init.drag;objIndex=init.geoms.findIndex(g=>g.n==='part')
+ async function change(c){held=follow=false;if(await send(c))location.reload()}
+ $('bottle').onclick=()=>change('bottle');$('drag').onclick=()=>change(init.drag>.01?'bottle':'resistant');$('back').onclick=()=>change('cylinder')
+ $('capnav').hidden=$('capinfo').hidden=!bottle
+ if(bottle){
+  $('label').textContent='48 MM CAP   /   25 G   /   SIMULATION'
+  $('torque').textContent='Thread resistance   /   '+(init.drag*1000)+' mN·m'
+  $('drag').textContent=init.drag>.01?'Try loose cap':'Try tight cap'
+ }
+ if(!sim){$('heatlabel').textContent='Single sensing electrode';$('keyline').textContent='Uniform colour shows normalized counts only. No spatial or force measurement.'}
  for(let n of ['manual','sim','cam','testinfo'])$(n).hidden=!sim
+ if(bottle)$('sim').hidden=$('controls').hidden=$('cam').hidden=true
  $('hw').hidden=$('cal').hidden=sim;sliders()
  if(sim)graphics(init.geoms).catch(e=>error('3D unavailable · '+e))
  else{$('scene').style.height='110px';$('note').textContent='Hardware mode · inspect Engineering for configuration and calibration.';$('signal').textContent='Filtered tactile counts';$('legend').textContent='Filtered counts and estimated threshold line · see raw and signed delta in diagnostics';$('eng').hidden=false}
@@ -117,17 +213,47 @@ $('enable').onclick=async()=>{
  if(stream){halt();stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('camera').hidden=true;$('enable').textContent='Start camera';for(let i of ['palm','fist','follow'])$(i).disabled=true;anchor=fist=null;msg('Camera off');return}
  try{
   $('enable').disabled=true;msg('Loading local model…')
-  const {HandLandmarker,FilesetResolver}=await import('./vision/vision_bundle.mjs')
-  tracker??=await HandLandmarker.createFromOptions(await FilesetResolver.forVisionTasks('/vision'),{baseOptions:{modelAssetPath:'/vision/hand.task'},runningMode:'VIDEO',numHands:1})
+  if(!tracker)tracker=await createTracker()
   stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});video.srcObject=stream;await video.play()
   $('camera').hidden=false;$('enable').textContent='Camera off';cameraLoop()
  }catch(e){msg('Camera unavailable · '+e.name+' · manual controls remain active')}finally{$('enable').disabled=false}
 }
-function cameraLoop(){
+let cameraBusy=false
+async function createTracker(){
+ let worker
+ try{
+  if(!window.OffscreenCanvas)throw Error('Canvas support')
+  worker=new Worker('/camera-worker.js')
+  const call=(data,list=[],timeout=2000)=>new Promise((ok,bad)=>{
+    let timer=setTimeout(()=>bad(Error('Tracking timeout')),timeout)
+    worker.onmessage=e=>{clearTimeout(timer);if(e.data.error)bad(Error(e.data.error));else ok(e.data)}
+    worker.onerror=e=>{clearTimeout(timer);bad(Error(e.message))}
+    worker.postMessage(data,list)
+  })
+  await call({init:true},[],9000)
+  return {worker,detect:async(now)=>{
+   const image=await createImageBitmap(video)
+   return (await call({image,now},[image])).lm
+  }}
+ }catch(e){
+  worker?.terminate()
+  const {HandLandmarker,FilesetResolver}=await import('./vision/vision_bundle.mjs')
+  const sync=await HandLandmarker.createFromOptions(await FilesetResolver.forVisionTasks('/vision'),{baseOptions:{modelAssetPath:'/vision/hand.task'},runningMode:'VIDEO',numHands:1})
+
+  return {detect:now=>sync.detectForVideo(video,now).landmarks[0]}
+ }
+}
+async function cameraLoop(){
  if(!stream)return
  setTimeout(()=>requestAnimationFrame(cameraLoop),28)
- if(video.readyState<2||tick===video.currentTime)return
- tick=video.currentTime;let now=performance.now(),lm=tracker.detectForVideo(video,now).landmarks[0]
+ if(cameraBusy||video.readyState<2||tick===video.currentTime)return
+ tick=video.currentTime;let now=performance.now(),lm,source=stream
+ cameraBusy=true
+ try{lm=await tracker.detect(now)}
+ catch(e){halt();tracker?.worker?.terminate();tracker=null;$('enable').click();msg('Camera paused · restart or use manual controls');return}
+ finally{cameraBusy=false}
+ if(!stream||stream!==source)return
+ if(performance.now()-now>200){if(follow)halt();msg('Tracking delayed · reacquire');return}
  let cv=$('bones');cv.width=video.videoWidth;cv.height=video.videoHeight;let ctx=cv.getContext('2d')
  if(!lm){if(now-stamp>220&&follow)halt();$('follow').disabled=true;msg('Show one hand · motion pauses on loss');return}
  stamp=now;points=metrics(lm.map(p=>[p.x*cv.width/cv.height,p.y]))
