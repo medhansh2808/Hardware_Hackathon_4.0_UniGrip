@@ -215,6 +215,8 @@ class Lab:
     def __init__(self, bridge=None):
         self.lock = threading.RLock()
         self.bridge = bridge
+        self.mirror = None
+        self.running = False
         self.key = secrets.token_hex(16)
         self.speed = 1
         self.h = None if bridge else Hand()
@@ -226,12 +228,15 @@ class Lab:
         if self.bridge:
             return self.bridge.command(a, now)
         c = a["c"]
+        if c != "manual" or not a.get("cam"):
+            self.mirror = None
         if c in ("bottle", "resistant", "cylinder"):
             from cap import Cap
 
             self.h = (
                 Hand() if c == "cylinder" else Cap(0.006 if c == "bottle" else 0.04)
             )
+            self.running = False
             self.speed = 1
             self.auto = self.limit = self.rotate = self.lost = False
             self.expires = 0
@@ -239,12 +244,29 @@ class Lab:
         h = self.h
         if hasattr(h, "turn"):
             if c in ("twist", "fast", "reset"):
+                self.expires = 0
+                self.running = self.lost = False
                 h.reset()
                 self.speed = 2 if c == "fast" else 1
                 self.auto = self.limit = self.rotate = c != "reset"
                 return
-            if c != "STOP":
-                raise ValueError("Bottle scenario is scripted only")
+            if c == "follow":
+                token = a.get("token")
+                if self.auto or not isinstance(token, str) or len(token) != 36:
+                    raise ValueError("Stop Auto before following")
+                self.mirror = token
+                self.lost = False
+                self.expires = now + 0.25
+                return
+            if c == "manual" and a.get("cam"):
+                if (
+                    not self.mirror
+                    or self.mirror != a.get("token")
+                    or now > self.expires
+                ):
+                    raise ValueError("Reacquire and press Follow")
+            if c not in ("manual", "STOP"):
+                raise ValueError("Wrong scene")
         if c in ("demo", "reset", "spin", "limited"):
             h.reset()
             self.auto = c != "reset"
@@ -253,7 +275,7 @@ class Lab:
             self.expires = 0
             self.lost = False
         elif c == "STOP":
-            self.auto = False
+            self.running = self.auto = False
             self.expires = 0
             h.target[:] = h.d.ctrl
             h.rate[:] = 0
@@ -275,7 +297,12 @@ class Lab:
                 val("w", -0.5, 0.5) if self.rotate else 0,
                 FULL * val("g", 0, 1),
             ]
-            self.limit = bool(a["limit"])
+            if hasattr(h, "turn"):
+                self.speed = 1
+                self.running = True
+                if a.get("assist") and not h.free and h.target[0] <= -0.106:
+                    h.target[0] = -0.12 + 0.003 * max(0, min(1, h.turn / math.tau))
+            self.limit = hasattr(h, "turn") or bool(a["limit"])
             self.expires = now + 0.25 if a.get("cam") else 0
         else:
             raise ValueError("Wrong mode")
@@ -286,7 +313,7 @@ class Lab:
         if self.expires and now > self.expires:
             self.command({"c": "STOP"}, now)
             self.lost = True
-        if hasattr(self.h, "turn") and not self.auto:
+        if hasattr(self.h, "turn") and not self.auto and not self.running:
             return
         for _ in range(n * self.speed):
             self.h.step(self.auto, self.limit, self.rotate)
@@ -296,6 +323,7 @@ class Lab:
             return self.bridge.status(time.monotonic())
         return dict(
             mode="simulation",
+            running=self.running,
             speed=self.speed,
             auto=self.auto,
             lost=self.lost,
@@ -379,7 +407,11 @@ def serve(lab):
             if name not in (
                 "studio.html",
                 "studio.js",
+                "mirror.js",
+                "twist.mjs",
                 "camera-worker.js",
+                "bottle-worker.js",
+                "vision/bottle.tflite",
                 "three.js",
                 "vision/hand.task",
                 "vision/vision_bundle.mjs",
