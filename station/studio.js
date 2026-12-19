@@ -111,7 +111,7 @@ function metrics(p){
 }
 function mapped(q,old){
  let clamp=v=>Math.max(0,Math.min(1,v)),raw=[clamp((q[0]-anchor[0]-.015)/.245),clamp(((anchor[1]-q[1])/(anchor[1]-fist[1])-.08)/.82)]
- return raw.map((v,i)=>{let e=v-old[i];return old[i]+(Math.abs(e)<.017?0:e*(Math.abs(e)>.12?.87:.32))})
+ return raw.map((v,i)=>{let e=v-old[i];if((v===0||v===1)&&Math.abs(e)<.025)return v;return old[i]+(Math.abs(e)<.017?0:e*(Math.abs(e)>.12?.87:.32))})
 }
 $('enable').onclick=async()=>{
  if(stream){halt();stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('camera').hidden=true;$('enable').textContent='Start camera';for(let i of ['palm','fist','follow'])$(i).disabled=true;anchor=fist=null;msg('Camera off');return}
