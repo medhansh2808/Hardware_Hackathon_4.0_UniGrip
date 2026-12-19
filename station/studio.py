@@ -216,6 +216,7 @@ class Lab:
         self.lock = threading.RLock()
         self.bridge = bridge
         self.key = secrets.token_hex(16)
+        self.speed = 1
         self.h = None if bridge else Hand()
         self.auto = self.limit = self.rotate = False
         self.expires = 0
@@ -225,7 +226,25 @@ class Lab:
         if self.bridge:
             return self.bridge.command(a, now)
         c = a["c"]
+        if c in ("bottle", "resistant", "cylinder"):
+            from cap import Cap
+
+            self.h = (
+                Hand() if c == "cylinder" else Cap(0.006 if c == "bottle" else 0.04)
+            )
+            self.speed = 1
+            self.auto = self.limit = self.rotate = self.lost = False
+            self.expires = 0
+            return
         h = self.h
+        if hasattr(h, "turn"):
+            if c in ("twist", "fast", "reset"):
+                h.reset()
+                self.speed = 2 if c == "fast" else 1
+                self.auto = self.limit = self.rotate = c != "reset"
+                return
+            if c != "STOP":
+                raise ValueError("Bottle scenario is scripted only")
         if c in ("demo", "reset", "spin", "limited"):
             h.reset()
             self.auto = c != "reset"
@@ -267,7 +286,9 @@ class Lab:
         if self.expires and now > self.expires:
             self.command({"c": "STOP"}, now)
             self.lost = True
-        for _ in range(n):
+        if hasattr(self.h, "turn") and not self.auto:
+            return
+        for _ in range(n * self.speed):
             self.h.step(self.auto, self.limit, self.rotate)
 
     def status(self):
@@ -275,11 +296,12 @@ class Lab:
             return self.bridge.status(time.monotonic())
         return dict(
             mode="simulation",
+            speed=self.speed,
             auto=self.auto,
             lost=self.lost,
             limit=self.limit,
             rotate=self.rotate,
-            descent=float(-1000*self.h.d.ctrl[0]),
+            descent=float(-1000 * self.h.d.ctrl[0]),
             **self.h.status()
         )
 
@@ -331,7 +353,11 @@ def serve(lab):
                 return self.reply(r)
             if self.path == "/init":
                 return self.reply(
-                    dict(key=lab.key, geoms=lab.h.geometry() if lab.h else [])
+                    dict(
+                        key=lab.key,
+                        drag=getattr(lab.h, "drag", None),
+                        geoms=lab.h.geometry() if lab.h else [],
+                    )
                 )
             if self.path == "/mesh" and lab.h:
                 m = lab.h.m
@@ -353,6 +379,7 @@ def serve(lab):
             if name not in (
                 "studio.html",
                 "studio.js",
+                "camera-worker.js",
                 "three.js",
                 "vision/hand.task",
                 "vision/vision_bundle.mjs",
