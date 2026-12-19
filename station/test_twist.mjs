@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict'
+import {Twist} from './twist.mjs'
+const p=a=>({5:{x:.5+.15*Math.cos(a),y:.5+.2*Math.sin(a)},17:{x:.5,y:.5}})
+let r=new Twist()
+assert.equal(r.sample(p(3.13),0),0)
+assert(Math.abs(r.sample(p(-3.13),40)-.0231853)<1e-6)
+assert.equal(r.sample(null,80),null)
+assert.equal(r.sample(p(0),100),0)
+for(let i=1;i<=20;i++)r.sample(p(i*.05),100+40*i)
+assert.equal(r.w,.49)
+assert.equal(r.sample(p(1),1200),null)
+assert.equal(r.sample(p(0),1300),0)
+assert.equal(r.sample(p(1),1340),null)
+assert.equal(r.sample(p(0),1400),0)
+assert(r.sample(p(-.05),1440)<0)
+assert.equal(r.sample(p(NaN),1480),null)
+console.log("Synthetic projected twist checks passed")

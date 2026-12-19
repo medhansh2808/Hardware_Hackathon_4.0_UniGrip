@@ -164,7 +164,14 @@ project-local KiCad libraries.
 
 ## Software
 
-The planned software architecture consists of the following modules.
+[UniGrip Studio](docs/STUDIO.md) connects the dashboard to a local MuJoCo model or to the firmware through an isolated serial process. Start the portable C simulator from a clean checkout with Python 3.10–3.12, make and a C compiler.
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r station/studio-requirements.txt
+    bash start.sh --mock
+
+Open http://127.0.0.1:8765 locally. Physics and webcam modes require the private assets listed in the guide. No device is opened by default.
 
 | Module | Responsibility |
 | --- | --- |
@@ -172,7 +179,7 @@ The planned software architecture consists of the following modules.
 | Vision teleoperation | Hand tracking and gesture retargeting |
 | Calibration | Sensor baselines, actuator limits and grasp profiles |
 | Shared autonomy | Contact-aware arbitration of motion commands |
-| Skill replay | Contact-conditioned execution of recorded actions |
+| Simulation | Scripted approach, closure, unsupported hold, wrist sweep and release |
 | Telemetry | Real-time visualization and experimental logging |
 
 ### Tactile-Aware Shared Autonomy
@@ -236,6 +243,8 @@ To reproduce from the repository root:
     make -C tests/firmware test sim_device
     python3 host/check_sim.py
     python3 host/probe.py --sim tests/firmware/sim_device
+
+In MuJoCo, a 50 g cylinder of diameter 48 mm stayed at least 114.99 mm above its initial height for five seconds in three deterministic repetitions. The 38 mm control failed. See the [test conditions](docs/STUDIO.md). The vertical axis exists only in simulation.
 
 Physical hardware validation remains pending.
 
