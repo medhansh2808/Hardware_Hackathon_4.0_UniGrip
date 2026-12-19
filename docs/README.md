@@ -7,6 +7,7 @@ implementation and evaluation of UniGrip.
 
 | Document | Description |
 | --- | --- |
+| [Integrated architecture](INTEGRATION.md) | Signal paths, wrist commissioning status and inventory |
 | [UniGrip Studio](STUDIO.md) | CPU launcher, simulation and serial commissioning |
 | [Project Overview](../README.md) | Motivation and system architecture |
 | [Hardware Overview](../hardware/README.md) | Hardware subsystem navigation |
