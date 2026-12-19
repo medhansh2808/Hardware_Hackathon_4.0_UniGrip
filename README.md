@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # UniGrip
 
@@ -297,24 +297,6 @@ The following screenshots document the development workflow.
 The submitted UniGrip firmware is maintained separately in the [firmware directory](firmware/).
 
 The exported FirmGen conversation is pending addition.
-
-## Photos and Demo
-
-Prototype photographs, team photograph and the final demonstration video are pending upload.
-
-[Project media](media/)
-
-## Current Limitations
-
-- Only one fingertip is instrumented, so contact on passive fingers may not be detected.
-- Capacitive measurements indicate relative compression and are not calibrated absolute force measurements.
-- Sensor noise, mechanical tolerances, friction and cable motion require physical characterization.
-- The mechanism has no independent servo position or current feedback.
-- Complete closed-loop hardware performance and wrist load capacity remain to be validated.
-- Webcam-to-hardware integration has not yet been demonstrated.
-- Third-party CAD redistribution permissions remain under review.
-
-[Detailed limitations and safety considerations](docs/LIMITATIONS_AND_SAFETY.md)
 
 ## Future Development
 
