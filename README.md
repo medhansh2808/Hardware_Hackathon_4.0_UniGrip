@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # UniGrip
 
@@ -13,11 +13,11 @@
 
 ### Team 35 - Schottky
 
-Dhruva Likhite · Kartik Tagore · Medhansh Abhilash · Shreyas Punde
+Dhruva Likhite Â· Kartik Tagore Â· Medhansh Abhilash Â· Shreyas Punde
 
 PCB Cupid Hardware Hackathon 4.0
 
-[Overview](#overview) · [Hardware](#hardware) · [Build Guide](#build-instructions) · [Validation](#experimental-validation) · [FirmGen](#firmgen-assisted-development) · [Demo](#photos-and-demo)
+[Overview](#overview) Â· [Hardware](#hardware) Â· [Build Guide](#build-instructions) Â· [Validation](#experimental-validation) Â· [FirmGen](#firmgen-assisted-development) Â· [Demo](#photos-and-demo)
 
 </div>
 
@@ -117,8 +117,8 @@ The submitted fabrication archive is retained separately from the editable revie
 ### 3. Capacitive Tactile Fingertip
 
 <div align="center">
-<img src="hardware/electronics/tactile_sensor_final/Drawings/top.png" width="650" alt="Final capacitive tactile fingertip PCB">
-<p><em>Final tactile electrode PCB design.</em></p>
+<img src="hardware/electronics/tactile_sensor_final/Drawings/bottom.png" width="650" alt="Final capacitive tactile fingertip PCB">
+<p><em>Final tactile electrode PCB - bottom copper view.</em></p>
 </div>
 
 The sensor consists of a stationary sensing electrode and a moving grounded electrode separated by a variable air gap.
@@ -187,7 +187,7 @@ Recorded component orders total **INR 4,995** against the INR 5,000 component bu
 
 Use a common ground. Do not connect the 24 V input directly to the servos or ESP32-S3, or join the separate servo positive rails.
 
-[Complete wiring diagram](hardware/electronics/controller/PREVIEW/ESP_Controller_Wiring.pdf) · [Electrical documentation](docs/ELECTRICAL_AND_PINOUT.md)
+[Complete wiring diagram](hardware/electronics/controller/PREVIEW/ESP_Controller_Wiring.pdf) Â· [Electrical documentation](docs/ELECTRICAL_AND_PINOUT.md)
 
 ## Build Instructions
 
@@ -223,7 +223,7 @@ Replace COM5 with the actual device port. Flashing replaces the existing firmwar
 
 Complete USB probing, tactile calibration and conservative actuator-limit configuration before connecting the assembled mechanism.
 
-[Full firmware instructions](firmware/README.md) · [Communication protocol](docs/firmware/protocol.md) · [Hardware bring-up](docs/firmware/bringup.md)
+[Full firmware instructions](firmware/README.md) Â· [Communication protocol](docs/firmware/protocol.md) Â· [Hardware bring-up](docs/firmware/bringup.md)
 
 ## Software
 
@@ -262,7 +262,7 @@ The simulated contact response demonstrates that the controller can override a r
 
 These figures represent simulation and normalized control commands, not measured physical grasp force or servo position.
 
-[Validation log](evidence/firmware/reproduced/validation.log) · [Simulation data](evidence/firmware/reproduced/unigrip_simulation.csv) · [Build evidence](evidence/firmware/)
+[Validation log](evidence/firmware/reproduced/validation.log) Â· [Simulation data](evidence/firmware/reproduced/unigrip_simulation.csv) Â· [Build evidence](evidence/firmware/)
 
 ### Reproduce the Tests
 
@@ -343,7 +343,7 @@ Prototype photographs, team photograph and the final demonstration video are pen
 
 ## Team Schottky - Team 35
 
-**Dhruva Likhite · Kartik Tagore · Medhansh Abhilash · Shreyas Punde**
+**Dhruva Likhite Â· Kartik Tagore Â· Medhansh Abhilash Â· Shreyas Punde**
 
 Developed for PCB Cupid Hardware Hackathon 4.0.
 
