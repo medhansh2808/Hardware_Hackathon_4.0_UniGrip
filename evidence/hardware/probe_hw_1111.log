@@ -1,0 +1,4 @@
+  < {"t":"hello","dev":"trisense","fw":"0.2.0","proto":1,"idf":"v6.1.1","st":"DISARMED","touch_gpio":13,"grasp_gpio":9,"wrist_gpio":10,"line_max":160,"nc14":0,"cfg_ok":0}
+{'t': 'noise', 'seq': 2, 'n': 300, 'state': 'DISARMED', 'raw_min': 16605, 'raw_max': 16635, 'raw_mean': 16623.2, 'raw_std': 5.28, 'flt_min': 16615, 'flt_max': 16630, 'flt_mean': 16623.4, 'flt_std': 2.96}
+Physical port 60 telemetry rows in evidence/hardware/probe_hw_1111.csv
+Link and sample availability only. Electrode response still requires a press test.

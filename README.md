@@ -332,3 +332,11 @@ Developed for PCB Cupid Hardware Hackathon 4.0.
 **UniGrip - See. Feel. Adapt.**
 
 </div>
+
+## Hardware status — 19 Dec 2026 (measured)
+- Physical ESP32-S3 flashed with FW 0.2.0; HELLO verified (GPIO13 touch, GPIO9 grasp, GPIO10 wrist).
+- Capacitive fingertip: baseline ≈30,200 counts, press response to ≈41,000–47,000; calibration accepted on hardware (thr 5,488).
+- Real tactile stop: firmware LIMIT event during a mirrored close (7,617 vs threshold 6,749).
+- Grasp command chain verified on the board: `host/servo_direct_test.py` ramps cm_g 0→500→0 and the board tracks it exactly.
+- Servo motion on the assembled gripper, wrist and object grasps: not yet verified.
+- Details: `evidence/hardware/MEASURED_RESULTS.md`, `docs/hardware/`, `station_mirror/` (simulation → real grasp mirror). Simulation results are labelled separately.

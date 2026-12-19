@@ -1,0 +1,31 @@
+UniGrip pitch script (~3 min), one paragraph per slide
+
+Slide 1 (cover):
+[0:00] Good afternoon. We are Team 35 Schottky, and this is UniGrip: human intent, robotic reflexes. It is a three-finger gripper that feels the moment it touches something and stops itself.
+
+Slide 2 (problem):
+[0:12] Most low-cost grippers close blind. A servo runs to a fixed angle and has no idea whether the object is there. Too far and you crush it, too short and you drop it. Adding force sensors or encoders pushes the cost past what students and makers can spend.
+
+Slide 3 (solution):
+[0:30] UniGrip fixes this with three choices. One motor closes all three fingers. One fingertip is a capacitor we made from our own PCB. And the stop decision never leaves the ESP32, so the laptop and webcam only set intent.
+
+Slide 4 (arch):
+[0:50] Here is the whole system. The webcam station is optional: it turns a gesture into a command over USB. The ESP32-S3 runs a 100 hertz loop that reads the fingertip on its native touch pin and drives the grasp and wrist servos, each on its own 5 volt rail from the 24 volt jack. (pause) If the laptop disappears, the reflex still works.
+
+Slide 5 (mech):
+[1:10] Mechanically, one MG995 drives a worm and four-bar linkage. Two passive PLA fingers bend to the object, and the instrumented finger carries the sensor. Our UG6 print set is seven pieces, estimated at 37 grams and 443 rupees. The wrist is printed and is commissioned separately before we enable it.
+
+Slide 6 (sense):
+[1:30] The fingertip is two copper plates, 0.8 millimetres apart. A press closes the gap, capacitance rises, and the touch count crosses a calibrated threshold. Nominally the stops hold the plates 0.4 millimetres apart, and we reject any build whose loaded gap measures under 0.3. Even if they touched, nothing is damaged. These capacitance figures are design calculations; counts are not force.
+
+Slide 7 (pcb):
+[1:50] All three boards come from one single-layer panel: bottom copper only, no vias, no plating. The controller keeps the touch trace short and away from the servo lines.
+
+Slide 8 (firmware):
+[2:05] Firmware 0.2.0 calibrates with three presses, approaches slowly, latches the stop when the threshold is crossed, and releases with hysteresis. A watchdog, fault handling, STOP and DISARM cover the failure cases.
+
+Slide 9 (evidence):
+[2:20] On the left, what we verified in simulation: 114 of 114 checks and 2987 valid protocol messages. On the right, what we measured on the real board today: the ESP32 detected a real press at 7,617 counts against a 6,749 threshold and latched the stop. We keep these two columns separate on purpose.
+
+Slide 10 (close):
+[2:40] We spent 4,995 of our 5,000 rupee component budget. We are clear about the limits: this is contact detection, not force control. Thank you, and the live demo is at our table. (pause) The code is on GitHub.
