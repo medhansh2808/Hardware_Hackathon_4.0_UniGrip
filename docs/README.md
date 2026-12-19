@@ -7,6 +7,7 @@ implementation and evaluation of UniGrip.
 
 | Document | Description |
 | --- | --- |
+| [UniGrip Studio](STUDIO.md) | CPU launcher, simulation and serial commissioning |
 | [Project Overview](../README.md) | Motivation and system architecture |
 | [Hardware Overview](../hardware/README.md) | Hardware subsystem navigation |
 | [Capacitive Sensing](capacitive_sensing.md) | Sensor physics and calibration |
