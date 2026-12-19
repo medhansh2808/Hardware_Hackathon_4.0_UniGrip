@@ -13,17 +13,19 @@
 
 ### Team 35 - Schottky
 
-Dhruva Likhite Â· Kartik Tagore Â· Medhansh Abhilash Â· Shreyas Punde
+Dhruva Likhite · Kartik Tagore · Medhansh Abhilash · Shreyas Punde
 
 PCB Cupid Hardware Hackathon 4.0
 
-[Overview](#overview) Â· [Hardware](#hardware) Â· [Build Guide](#build-instructions) Â· [Validation](#experimental-validation) Â· [FirmGen](#firmgen-assisted-development) Â· [Demo](#photos-and-demo)
+[Overview](#overview) · [Hardware](#hardware) · [Build Guide](#build-instructions) · [Validation](#experimental-validation) · [FirmGen](#firmgen-assisted-development) · [Demo](#photos-and-demo)
 
 </div>
 
 ---
 
 ## See the tactile stop in 60 seconds
+
+[Watch the team’s demo videos on Google Drive](https://drive.google.com/drive/folders/1ZGRQu0-AdRTkCwOeKx6oTM4R-QOWLV50) · [Browse all 13 photos](docs/gallery/README.md)
 
 **19 December 2026 · post-submission engineering update.** The operator requests closure. A single instrumented finger can limit further movement of the shared grasp command. Both passive fingers share that drive.
 
@@ -99,6 +101,10 @@ The diagram represents the intended integrated architecture. The embedded contro
 
 ### 1. Mechanical Design
 
+<p align="center"><img src="docs/gallery/prototype.jpg" width="280" alt="Three-finger prototype on the bench"> <img src="docs/gallery/fingers.jpg" width="280" alt="Linkages around the transparent palm"></p>
+
+The transparent palm sits between the three linked fingers. These photos document assembly. The team positioned the mechanism by hand.
+
 UniGrip uses a coupled transmission to drive three articulated fingers from a single grasp servo.
 
 Two fingertips employ passive compliance, while the third incorporates a guided, spring-loaded sensing surface.
@@ -117,6 +123,10 @@ An additional actuator is intended to provide independent wrist rotation.
 Native STEP files are not included in this repository revision and require redistribution clearance.
 
 ### 2. Controller PCB
+
+<img src="docs/gallery/controller.jpg" width="560" alt="Wired controller PCB">
+
+*The wired controller on the bench. [See the USB connection and wiring](docs/gallery/README.md#electronics).*
 
 <div align="center">
 <img src="hardware/electronics/controller/PREVIEW/01_all_layers_top_view.png" width="750" alt="UniGrip controller PCB layout">
@@ -137,6 +147,10 @@ The controller board integrates the microcontroller, servo connections, regulate
 The submitted fabrication archive is retained separately from the editable review source, which predates the final annular-ring correction.
 
 ### 3. Capacitive Tactile Fingertip
+
+<img src="docs/gallery/pad.jpg" width="240" alt="Loose tactile board held for inspection">
+
+*Loose fingertip board during inspection. [Compare the two plates with the earlier Rev A design](docs/gallery/README.md#fingertip).*
 
 <div align="center">
 <img src="hardware/electronics/tactile_sensor_final/Drawings/bottom.png" width="650" alt="Final capacitive tactile fingertip PCB">
@@ -209,7 +223,7 @@ Recorded component orders total **INR 4,995** against the INR 5,000 component bu
 
 Use a common ground. Do not connect the 24 V input directly to the servos or ESP32-S3, or join the separate servo positive rails.
 
-[Complete wiring diagram](hardware/electronics/controller/PREVIEW/ESP_Controller_Wiring.pdf) Â· [Electrical documentation](docs/ELECTRICAL_AND_PINOUT.md)
+[Complete wiring diagram](hardware/electronics/controller/PREVIEW/ESP_Controller_Wiring.pdf) · [Electrical documentation](docs/ELECTRICAL_AND_PINOUT.md)
 
 ## Build Instructions
 
@@ -245,9 +259,19 @@ Replace COM5 with the actual device port. Flashing replaces the existing firmwar
 
 Complete USB probing, tactile calibration and conservative actuator-limit configuration before connecting the assembled mechanism.
 
-[Full firmware instructions](firmware/README.md) Â· [Communication protocol](docs/firmware/protocol.md) Â· [Hardware bring-up](docs/firmware/bringup.md)
+[Full firmware instructions](firmware/README.md) · [Communication protocol](docs/firmware/protocol.md) · [Hardware bring-up](docs/firmware/bringup.md)
 
 ## Software
+
+### Photos and Demo
+
+[Watch the team’s demo videos on Google Drive](https://drive.google.com/drive/folders/1ZGRQu0-AdRTkCwOeKx6oTM4R-QOWLV50) · [Full build gallery](docs/gallery/README.md)
+
+| Cylinder | Contact maps | Bottle cap |
+|---|---|---|
+| <img src="docs/gallery/cylinder.jpg" width="230" alt="Simulated cylinder grasp"> | <img src="docs/gallery/maps.jpg" width="230" alt="Simulated contact maps for the three fingers"> | <img src="docs/gallery/bottle.jpg" width="230" alt="Bottle and cap simulation"> |
+
+Studio computes contact locations and loads in simulation. The physical fingertip provides one capacitive signal.
 
 | Module | Responsibility | Source |
 |---|---|---|
@@ -284,7 +308,7 @@ The simulated contact response demonstrates that the controller can override a r
 
 These figures represent simulation and normalized control commands, not measured physical grasp force or servo position.
 
-[Validation log](evidence/firmware/reproduced/validation.log) Â· [Simulation data](evidence/firmware/reproduced/unigrip_simulation.csv) Â· [Build evidence](evidence/firmware/)
+[Validation log](evidence/firmware/reproduced/validation.log) · [Simulation data](evidence/firmware/reproduced/unigrip_simulation.csv) · [Build evidence](evidence/firmware/)
 
 ### Reproduce the Tests
 
@@ -347,7 +371,9 @@ The exported FirmGen conversation is pending addition.
 
 ## Team Schottky - Team 35
 
-**Dhruva Likhite Â· Kartik Tagore Â· Medhansh Abhilash Â· Shreyas Punde**
+<img src="docs/gallery/team.jpg" width="600" alt="Team Schottky with the prototype">
+
+**Dhruva Likhite · Kartik Tagore · Medhansh Abhilash · Shreyas Punde**
 
 Developed for PCB Cupid Hardware Hackathon 4.0.
 
