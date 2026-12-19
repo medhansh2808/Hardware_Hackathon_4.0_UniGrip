@@ -79,7 +79,7 @@ class Hand:
             if "part" not in names:
                 continue
             name = (names - {"part"}).pop()
-            if name == "table":
+            if name in ("table","neck","bottle"):
                 table = True
                 continue
             k = {"g20": 0, "g30": 1, "g36": 2}.get(name)
