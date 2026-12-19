@@ -272,3 +272,18 @@ PCB Cupid Hardware Hackathon 4.0
 **UniGrip — See. Feel. Adapt.**
 
 </div>
+
+## FirmGen-Assisted Firmware Development
+
+FirmGen was used to iteratively develop ESP32-S3 firmware for UniGrip, including capacitive tactile sensing, servo control, communication watchdogs and safety interlocks.
+
+| Deliverable | Link |
+|---|---|
+| Generated firmware | [Source](firmgen/unigrip_control/) |
+| Firmware architecture | [Documentation](firmgen/unigrip_control/firmware/docs/overview.md) |
+| Unit tests | [Tests](firmgen/unigrip_control/firmware/tests/) |
+| Build verification | [Build report](firmgen/unigrip_control/.firmgen/verification/build.json) |
+| Development evidence | [FirmGen evidence](firmgen/evidence/) |
+
+ESP32-S3 target compilation was successful during initial validation. Physical commissioning remains pending for this implementation.
+
