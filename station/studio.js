@@ -19,6 +19,10 @@ async function graphics(geoms){
    let x=meshes[g.mesh];geo.setAttribute('position',new T.Float32BufferAttribute(x.v,3));geo.setIndex(x.f);geo.computeVertexNormals()
   }else{geo=new T.CylinderGeometry(g.size[0],g.size[0],g.size[1]*2,64);geo.rotateX(Math.PI/2)}
   const obj=new T.Mesh(geo,new T.MeshStandardMaterial({color:new T.Color(...g.rgba.slice(0,3)),side:T.DoubleSide,roughness:.58,metalness:.18}));
+  if(g.n==='neck'||g.n==='bottle'){
+   const line=new T.Mesh(new T.BoxGeometry(.0006,.003,g.size[1]*2),new T.MeshBasicMaterial({color:0x8fffe1}))
+   line.position.x=g.size[0];obj.add(line)
+  }
   if(g.n==='part'){
    // Visual witness stripe only, no changes to collision geometry.
    const paint=new T.MeshBasicMaterial({color:0x182539})
@@ -126,17 +130,18 @@ function sliders(){
  $('gv').textContent=percent($('g').value/1000);$('zv').textContent=$('z').value+' mm';$('wv').textContent=$('rotate').checked?(sim?(+$('w').value*.0573).toFixed(1)+'°':String(500+(+$('w').value))):'Locked'
 }
 function manual(cam=false){
+ if(bottle&&!cam){cancelInput();fixtureRun=false}
  sliders();if(!sim)return;
  follow=cam;
- return send('manual',{g:$('g').value/1000,z:$('z').value/120,w:$('w').value/1000,limit:$('limit').checked,rotate:$('rotate').checked,cam})
+ return send('manual',{g:$('g').value/1000,z:$('z').value/120,w:$('w').value/1000,limit:$('limit').checked,rotate:$('rotate').checked,cam,...(bottle&&cam?{token:ticket,assist:$('assist').checked}:{})})
 }
-function halt(){follow=held=false;send('STOP')}
+function halt(){if(bottle)cancelInput();follow=held=false;return send('STOP')}
 $('stop').onclick=halt;
 onkeydown=e=>{if(e.code==='Space'){e.preventDefault();halt()}}
 onblur=()=>{if(held||follow)halt()}
 document.onvisibilitychange=()=>{if(document.hidden&&(follow||held))halt()}
 $('view').onclick=()=>{$('eng').hidden=!$('eng').hidden;$('view').textContent=$('eng').hidden?'Engineering':'Demo'}
-for(let b of document.querySelectorAll('[data-a]'))b.onclick=()=>{follow=held=false;if(sim){$('g').value=$('z').value=$('w').value=0;$('rotate').checked=false;$('w').disabled=true;$('limit').checked=b.dataset.a==='limited';sliders()}send(b.dataset.a)}
+for(let b of document.querySelectorAll('[data-a]'))b.onclick=()=>{if(bottle){cancelInput();fixtureRun=false;drawPreview(null)}follow=held=false;if(sim){$('g').value=$('z').value=$('w').value=0;$('rotate').checked=false;$('w').disabled=true;$('limit').checked=bottle||b.dataset.a==='limited';sliders()}send(b.dataset.a)}
 for(let [id,slider,value] of [['close','g',1000],['open','g',0],['down','z',120],['up','z',0]])$(id).onclick=()=>{$(slider).value=value;manual()}
 for(let id of ['g','z','w','limit'])$(id).oninput=()=>manual()
 $('rotate').onchange=()=>{$('w').disabled=!$('rotate').checked;$('w').value=0;manual()}
@@ -152,12 +157,13 @@ function display(r){
  $('val').innerHTML=sim?'Pad travel<strong>'+r.pad.toFixed(3)+' mm</strong>':'Filtered counts<strong>'+Number(t.flt||0)+'</strong>'
  $('contact').innerHTML='Limit<strong>'+((sim?r.limited:t.lim)?'Latched':'—')+'</strong>'
  if(sim){
-  if(r.lost)follow=false
-  if(r.auto){
+  if(bottle)panel(r)
+  if(r.lost&&follow){follow=false;if(bottle)cancelInput()}
+  if(r.auto&&!follow){
    $('limit').checked=r.limit;$('rotate').checked=r.rotate;$('w').disabled=!r.rotate
    $('g').value=Math.round(r.request*1000);$('z').value=Math.round(r.descent);$('w').value=Math.round(r.wrist/.057296);sliders()
   }
-  render(r);$('read').textContent='Rise '+r.rise.toFixed(1)+' mm   /   Wrist '+r.wrist.toFixed(1)+'°'
+  render(r);if(!bottle)$('read').textContent='Rise '+r.rise.toFixed(1)+' mm   /   Wrist '+r.wrist.toFixed(1)+'°'
   $('feedback').textContent='Simulated contact · '+r.forces.map(v=>v.toFixed(2)).join(' / ')+' N · '+(r.table?'On table':'Off table')
  }else{
   $('arm').disabled=!r.allow||!t.cal||!!t.arm||r.mode==='disconnected';$('hold').disabled=!r.armed||!t.arm||r.mode==='disconnected'
@@ -168,7 +174,7 @@ function display(r){
   $('read').textContent=r.msg;$('label').textContent='USB / '+r.mode+' · camera commands isolated'
  }
  const {pose,spots,...report}=r;if(!$('eng').hidden)$('diag').textContent=JSON.stringify(report,null,2)
- let row=sim?{s:r.time,mm:r.pad,threshold:.2,request:a,command:b,height:r.rise,wrist:r.wrist,turn:r.turn||0,threadReleased:Number(r.free||0),f0:r.forces[0],f1:r.forces[1],f2:r.forces[2]}:{s:t.us/1e6,counts:t.flt,threshold:t.base+Math.sign(t.ci*t.d||1)*t.thr,raw:t.raw,delta:t.d,ci:t.ci,request:a,command:b,arm:t.arm,limit:t.lim}
+ let row=sim?{s:r.time,mm:r.pad,threshold:.2,request:a,command:b,height:r.rise,wrist:r.wrist,turn:r.turn||0,slip:Number(r.sliding||0),tangent_mm_s:r.tangent_mm_s||0,threadReleased:Number(r.free||0),f0:r.forces[0],f1:r.forces[1],f2:r.forces[2]}:{s:t.us/1e6,counts:t.flt,threshold:t.base+Math.sign(t.ci*t.d||1)*t.thr,raw:t.raw,delta:t.d,ci:t.ci,request:a,command:b,arm:t.arm,limit:t.lim}
  if(hist.length&&row.s<hist.at(-1).s)hist=[]
  if(!Number.isFinite(row.s)||row.s===hist.at(-1)?.s)return
  hist.push(row);if(hist.length>15000)hist.shift()
@@ -192,7 +198,7 @@ async function main(){
  }
  if(!sim){$('heatlabel').textContent='Single sensing electrode';$('keyline').textContent='Uniform colour shows normalized counts only. No spatial or force measurement.'}
  for(let n of ['manual','sim','cam','testinfo'])$(n).hidden=!sim
- if(bottle)$('sim').hidden=$('controls').hidden=$('cam').hidden=true
+ if(bottle){$('sim').hidden=true;await setupMirror()}
  $('hw').hidden=$('cal').hidden=sim;sliders()
  if(sim)graphics(init.geoms).catch(e=>error('3D unavailable · '+e))
  else{$('scene').style.height='110px';$('note').textContent='Hardware mode · inspect Engineering for configuration and calibration.';$('signal').textContent='Filtered tactile counts';$('legend').textContent='Filtered counts and estimated threshold line · see raw and signed delta in diagnostics';$('eng').hidden=false}
@@ -210,13 +216,14 @@ function mapped(q,old){
  return raw.map((v,i)=>{let e=v-old[i];if((v===0||v===1)&&Math.abs(e)<.025)return v;return old[i]+(Math.abs(e)<.017?0:e*(Math.abs(e)>.12?.87:.32))})
 }
 $('enable').onclick=async()=>{
- if(stream){halt();stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('camera').hidden=true;$('enable').textContent='Start camera';for(let i of ['palm','fist','follow'])$(i).disabled=true;anchor=fist=null;msg('Camera off');return}
+ if(stream){if(bottle)clearBottle();halt();stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('camera').hidden=true;$('enable').textContent='Start camera';for(let i of ['palm','fist','follow'])$(i).disabled=true;anchor=fist=null;msg('Camera off');return}
  try{
   $('enable').disabled=true;msg('Loading local model…')
+  if(bottle){clearBottle();fixtureRun=false;$('preview').hidden=true}
   if(!tracker)tracker=await createTracker()
   stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});video.srcObject=stream;await video.play()
   $('camera').hidden=false;$('enable').textContent='Camera off';cameraLoop()
- }catch(e){msg('Camera unavailable · '+e.name+' · manual controls remain active')}finally{$('enable').disabled=false}
+ }catch(e){if(bottle)$('preview').hidden=false;msg('Camera unavailable · '+e.name+' · manual controls remain active')}finally{$('enable').disabled=false}
 }
 let cameraBusy=false
 async function createTracker(){
@@ -255,6 +262,7 @@ async function cameraLoop(){
  if(!stream||stream!==source)return
  if(performance.now()-now>200){if(follow)halt();msg('Tracking delayed · reacquire');return}
  let cv=$('bones');cv.width=video.videoWidth;cv.height=video.videoHeight;let ctx=cv.getContext('2d')
+ if(bottle){observe(cv,ctx,now);mirrorFrame(lm,now,cv,ctx);return}
  if(!lm){if(now-stamp>220&&follow)halt();$('follow').disabled=true;msg('Show one hand · motion pauses on loss');return}
  stamp=now;points=metrics(lm.map(p=>[p.x*cv.width/cv.height,p.y]))
  ctx.fillStyle='#6fffd4';for(let p of lm){ctx.beginPath();ctx.arc(p.x*cv.width,p.y*cv.height,4,0,7);ctx.fill()}
