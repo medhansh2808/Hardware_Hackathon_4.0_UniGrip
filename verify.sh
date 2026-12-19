@@ -21,6 +21,7 @@ run mapping node station/test_mapping.cjs
 if test -f station/V2/hand.xml;then
  run geometry python3 station/check_geometry.py
  run cap python3 station/test_cap.py
+ run mirror python3 station/test_mirror.py
  run gesture python3 station/test_gesture.py
  run v2 python3 station/V2/run.py --test
  run trials python3 station/engine.py
