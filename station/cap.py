@@ -81,6 +81,10 @@ class Cap(Hand):
         self.prev = 0.0
         self.elapsed = 0.0
         self.stroke = 1
+        self.previous_grip = False
+        self.manual_turns = 0
+        self.slip_ms = self.tangent = 0
+        self.ticks = 0
 
     def step(self, auto=False, limit=False, rotate=False):
         d = self.d
@@ -115,7 +119,33 @@ class Cap(Hand):
                 w = 0.49
                 g = 0
             self.target[:] = [z, w * min(1, t / 0.9), g * FULL]
+        if not auto:
+            self.elapsed += 0.001
+            if not self.previous_grip and self.target[2] > 0.85 * FULL:
+                self.manual_turns += 1
+                self.previous_grip = True
+            if self.target[2] < 0.25 * FULL:
+                self.previous_grip = False
+            self.stroke = self.manual_turns
         super().step(False, limit, rotate)
+        # Elliptic contact rows are normal, two tangents, then torsion.
+        self.ticks += 1
+        if self.ticks % 10 == 0:
+            speed = 0.0
+            if self.req > 0.83 * FULL:
+                for contact in d.contact:
+                    k = contact.efc_address
+                    if k < 0 or contact.dim < 3 or d.efc_force[k] < 0.05:
+                        continue
+                    n = {self.m.geom(g).name for g in contact.geom}
+                    if "part" in n and not n.intersection(("table", "neck", "bottle")):
+                        speed = max(speed, 1000 * math.hypot(*d.efc_vel[k + 1 : k + 3]))
+            self.tangent = speed
+            self.slip_ms = (
+                min(160, self.slip_ms + 10)
+                if speed > 0.45
+                else max(0, self.slip_ms - 20)
+            )
         a, b, c, e = d.qpos[-4:]
         angle = math.atan2(2 * (a * e + b * c), 1 - 2 * (c * c + e * e))
         self.turn += math.remainder(angle - self.prev, math.tau)
@@ -137,6 +167,8 @@ class Cap(Hand):
             free=self.free,
             stroke=self.stroke,
             phase=self.phase,
+            sliding=self.slip_ms >= 100,
+            tangent_mm_s=self.tangent,
             rise=self.d.qpos[-5] * 1000 - 31,
         )
         return s
