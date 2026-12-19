@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniGrip · Contact trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a131d;color:#edf6fb;font:16px/1.42 system-ui,sans-serif;--mint:#5fe1c6;--gold:#ffbe76;--muted:#9baec0}
+main{max-width:1190px;margin:auto;padding:3vh 3%}header,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:1px solid #324050}
+.logo{font-size:23px;letter-spacing:-1px;margin-right:auto}b{color:var(--mint)}small{color:var(--muted);font-size:13px}
+h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;margin:20px 0 4px;line-height:1.1}p{color:#b3c5d6;margin:8px 0 16px}
+button,a{border:1px solid #33485d;background:#162636;border-radius:8px;font-weight:600;font-size:14px;padding:10px 15px;color:#f6f9fd;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:var(--mint)}
+.active{background:var(--mint);color:#0b2431;border-color:var(--mint)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}article{padding:20px;background:#121f2d;border:1px solid #273b4e;border-radius:14px;min-width:0}
+.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+#badge{border-radius:30px;padding:5px 12px;background:#1d3b40;color:var(--mint)}
+.meter{border-radius:5px;height:12px;background:#26394c;margin:8px 0 14px;overflow:hidden}.meter i{display:block;height:100%;background:var(--mint);border-radius:5px}.amber,.amber b{color:var(--gold)}.amber i{background:var(--gold)}
+output{font:bold 18px ui-monospace,monospace;float:right}
+#plot{width:100%;display:block;margin:8px 0}hr{border:none;border-bottom:1px solid #2b3c4b;margin:15px 0}
+#mark{font:600 20px monospace;color:var(--mint);margin:10px 0}#text{min-height:44px;margin:0}
+.track{flex:1;min-width:150px;accent-color:var(--mint);cursor:pointer}
+#play{min-width:115px}.control{margin-top:16px}
+footer{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin-top:15px}
+.note{margin-top:14px;color:#a6bbcb;font-size:14px}.egg{width:66px;flex:none}.duo{grid-template-columns:1fr 1fr}.value{font:bold 34px monospace;letter-spacing:-1px}canvas{max-width:100%}
+#readout{font:18px monospace;margin-left:auto}
+@media(max-width:840px){.grid{grid-template-columns:1fr}header{gap:7px}.logo{width:100%}article{padding:14px}.tag{font-size:11px}}
+</style>
+<main>
+<header><strong class="logo">UniGrip <b>/</b> Lab</strong><span class="tag">TEAM 35 · SCHOTTKY</span>
+<button id="mode1" class="active">01 &nbsp; Tactile stop</button><button id="mode2">02 &nbsp; Egg comparison</button></header>
+<section id="ref">
+<h1>What happens when the operator keeps closing?</h1>
+<p>Recorded C controller simulation · synthetic pad input · no hardware connection</p>
+<div class="grid"><article>
+<div class="row"><span class="tag">Pad response</span><b id="readout"></b></div>
+<canvas id="plot" width="1024" height="340"></canvas>
+<div class="row"><small><b>━</b> Filtered change</small><small id="trip" class="amber"></small><small id="rel"></small></div>
+<hr><div class="row"><span class="tag" id="badge">REPLAY</span><small id="time"></small></div>
+</article><article>
+<div class="tag">Grip command · 0 to 1000</div><br>
+<div class="amber">Operator request <output id="rq"></output></div><div class="meter amber"><i id="req"></i></div>
+<div>Controller output <output id="cm"></output></div><div class="meter"><i id="out"></i></div>
+<small>Command units do not measure force or position.</small>
+<hr><div class="tag">Controller state</div><div id="mark"></div><p id="text"></p>
+</article></div>
+<div class="row control"><button class="active" id="play">Play cycle</button><input class="track" id="slider" aria-label="Time" type="range" min="0" step="1"><button id="jump">Contact</button><button id="watch">Watchdog</button><button id="end">Disarm</button></div>
+<div class="note" id="summary"></div>
+</section>
+<section id="pair" hidden>
+<h1>Same request. Two contact responses.</h1>
+<p>MuJoCo simulation · 49 × 62 mm ellipsoid · 60 g · matched trajectories</p>
+<div class="grid duo" id="cards"></div>
+<div class="row control"><button id="eggplay" class="active">Replay pair</button><input class="track" aria-label="Egg trial time" type="range" id="eggtime" min="0"><span id="etime"></span></div>
+<p class="note">The model compares summed normal contact loads against an illustrative 3.2 N threshold selected between trial peaks. The simulated pad stop uses 0.05 mm travel. A crossing changes the model geometry. This experiment cannot establish real egg safety.</p>
+</section>
+<footer><small>Offline · recorded simulator data only · no device controls</small><a href="#" id="save">Export trace ↓</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),data=__TRIAL_DATA__,d=data.controller.trace,m=data.controller.meta,eggs=data.pair
+let playing=false,egg=false,base=0,stamp=0,firstPlay=true
+const contact=d.findIndex(x=>x.lim),watch=d.findIndex(x=>x.lim&&x.stop==='COMMS')
+function chart(cv,values,idx,lo,hi,lines,col){
+ const c=cv.getContext('2d'),w=cv.width,h=cv.height,xx=i=>16+(w-32)*i/(values.length-1),yy=n=>h-22-(h-46)*(n-lo)/(hi-lo)
+ c.fillStyle='#0c1723';c.fillRect(0,0,w,h)
+ c.lineWidth=2;c.strokeStyle='#23364a';c.beginPath()
+ for(let i=1;i<8;i++){c.moveTo(w*i/8,0);c.lineTo(w*i/8,h)}
+ for(let i=1;i<5;i++){c.moveTo(0,h*i/5);c.lineTo(w,h*i/5)}c.stroke()
+ for(const [y,colour] of lines){c.setLineDash([10,9]);c.strokeStyle=colour;c.lineWidth=3;c.beginPath();c.moveTo(0,yy(y));c.lineTo(w,yy(y));c.stroke()}
+ c.setLineDash([]);c.lineJoin='round';c.lineWidth=5
+ for(const [a,b,opacity] of [[0,values.length-1,.28],[0,idx,1]]){
+ c.globalAlpha=opacity;c.strokeStyle=col;c.beginPath()
+ for(let i=a;i<=b;i++)c.lineTo(xx(i),yy(values[i]));c.stroke()}
+ c.strokeStyle='#dfe7f4';c.lineWidth=2;c.beginPath();c.moveTo(xx(idx),0);c.lineTo(xx(idx),h);c.stroke()
+ c.beginPath();c.fillStyle='#fff';c.arc(xx(idx),yy(values[idx]),8,0,2*Math.PI);c.fill()
+}
+function show(i){
+ const x=d[i]
+ $('slider').value=i
+ $('readout').textContent=x.signal+' counts'
+ $('time').textContent=(x.ms/1000).toFixed(2)+' / '+(d.at(-1).ms/1000).toFixed(2)+' s'
+ $('req').style.width=x.request/10+'%';$('out').style.width=x.cmd/10+'%'
+ $('rq').textContent=x.request;$('cm').textContent=x.cmd
+ $('mark').textContent=x.state.replaceAll('_',' ')
+ $('badge').textContent=x.stop==='COMMS'&&x.lim?'Watchdog':x.lim?'Contact latched':x.arm?'Controller enabled':'Output disabled'
+ $('text').textContent=x.lim?(x.stop==='COMMS'?'Motion updates stopped. Pings continued. The latched command stayed fixed.':'The signal crossed the contact threshold. Further closing is blocked.'):x.state==='CALIBRATING'?'Three synthetic presses establish the response span and thresholds.':x.state==='OPENING'?'Release returns the command toward zero.':i===d.length-1?'Release complete. The controller has disarmed.':x.request?'The command follows the operator request at a limited rate.':'Waiting for a new input.'
+ chart($('plot'),d.map(z=>z.signal),i,-20,m.span_counts*1.15,[[m.threshold_counts,'#ffbe76'],[m.release_counts,'#8da4ed']],'#5fe1c6')
+}
+$('trip').textContent='Trip '+m.threshold_counts;$('rel').textContent='Release '+m.release_counts
+$('summary').textContent=data.trials.length+' simulated trials · Held command '+(new Set(data.trials).size===1?data.trials[0]+' every time':Math.min(...data.trials)+'–'+Math.max(...data.trials))+' / 1000 · identical synthetic sensor settings. This tests repeatability of the code.'
+$('slider').max=d.length-1
+eggs.forEach((e,j)=>{
+ $('cards').insertAdjacentHTML('beforeend','<article><div class="row"><svg class="egg" viewBox="0 0 70 88"><path d="M35 4 C57 4 84 84 35 84 C-14 84 13 4 35 4" fill="#ffedcf"/><path id="cr'+j+'" d="M8 48 L23 39 31 51 43 38 52 50 62 42" stroke="#862e21" stroke-width="4" fill="none"/></svg><div><div class="tag">Pad stop '+(e.protected?'on':'off')+'</div><div class="value" id="n'+j+'"></div><b id="state'+j+'"></b></div></div><canvas id="g'+j+'" width="920" height="280" style="margin:15px 0 7px"></canvas><small>Summed load · dashed line at 3.2 N</small><div id="p'+j+'"></div></article>')
+})
+$('eggtime').max=eggs[0].trace.length-1
+function pair(i){
+ $('eggtime').value=i;$('etime').textContent=(eggs[0].trace[i][0]/1000).toFixed(2)+' s'
+ eggs.forEach((e,j)=>{
+  const x=e.trace[i],col=x[5]?'#ff9877':'#5fe1c6'
+  $('cr'+j).style.display=x[5]?'':'none'
+  $('state'+j).textContent=x[5]?'Threshold crossed':'Intact in model';$('state'+j).style.color=col
+  $('n'+j).textContent=x[4].toFixed(2)+' N peak'
+  $('p'+j).textContent='Request '+Math.round(x[1]*1000)+' · Command '+Math.round(x[2]*1000)
+  chart($('g'+j),e.trace.map(a=>a[3]),i,0,3.8,[[3.2,'#ffbe76']],col)
+ })
+}
+function pause(){playing=false;$('play').textContent='Play cycle';$('eggplay').textContent='Replay pair'}
+function play(){
+ if(playing)return pause()
+ const v=egg?$('eggtime'):$('slider')
+ base=(!egg&&firstPlay)||+v.value===+v.max?0:+v.value
+ if(!egg)firstPlay=false
+ playing=true;stamp=performance.now()
+ $(egg?'eggplay':'play').textContent='Pause'
+}
+function render(now){
+ if(playing){
+  const t=now-stamp+(egg?eggs[0].trace[base][0]:d[base].ms)
+  let i=egg?eggs[0].trace.findIndex(x=>x[0]>=t):d.findIndex(x=>x.ms>=t)
+  if(i<0){i=egg?eggs[0].trace.length-1:d.length-1;pause()}
+  if(egg)pair(i);else show(i)
+ }
+ requestAnimationFrame(render)
+}
+function mode(x){
+ pause();egg=x;$('pair').hidden=!x;$('ref').hidden=x
+ $('mode1').classList.toggle('active',!x);$('mode2').classList.toggle('active',x)
+}
+$('mode1').onclick=()=>mode(false);$('mode2').onclick=()=>mode(true)
+$('play').onclick=$('eggplay').onclick=play
+$('slider').oninput=e=>{firstPlay=false;pause();show(+e.target.value)}
+$('eggtime').oninput=e=>{pause();pair(+e.target.value)}
+for(const [id,i] of [['jump',contact],['watch',watch],['end',d.length-1]])$(id).onclick=()=>{pause();show(i)}
+$('save').onclick=e=>{e.preventDefault();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='UniGrip-recorded-traces.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+show(watch);pair(eggs[0].trace.length-1);requestAnimationFrame(render)
+</script></html>

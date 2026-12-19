@@ -30,6 +30,7 @@ class Link:
                 try:
                     msg=json.loads(line)
                     if not isinstance(msg,dict): continue
+                    if getattr(self, "stamp_rx", False): msg["_rx"] = time.monotonic()
                     try: self.q.put_nowait(msg)
                     except queue.Full:
                         try: self.q.get_nowait()

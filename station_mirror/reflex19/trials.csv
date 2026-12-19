@@ -1,0 +1,11 @@
+run,source,rest_dev_counts,span_counts,threshold_counts,release_counts,request,held_command,watchdog,end
+1,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+2,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+3,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+4,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+5,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+6,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+7,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+8,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+9,C simulator,4,399,199,99,800,307,COMMS,DISARMED
+10,C simulator,4,399,199,99,800,307,COMMS,DISARMED
